@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased text-foreground;
+    background-color: var(--background);
+    font-feature-settings: 'tnum' 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+    color: var(--foreground);
+  }
+  .theme {
+    --font-heading: var(--font-sans);
+    --font-sans: var(--font-sans);
+  }
+  :root {
+    /* Market Makers Brand Colors */
+    --background: #F6F7F9;
+    --foreground: #111B2E;
+    --card: #FFFFFF;
+    --card-foreground: #111B2E;
+    --popover: #FFFFFF;
+    --popover-foreground: #111B2E;
+    --primary: #FF6B2C;
+    --primary-foreground: #FFFFFF;
+    --secondary: #F6F7F9;
+    --secondary-foreground: #111B2E;
+    --muted: #F6F7F9;
+    --muted-foreground: #64748B;
+    --accent: #FF6B2C;
+    --accent-foreground: #FFFFFF;
+    --destructive: #DC2626;
+    --destructive-foreground: #FFFFFF;
+    --border: #E5E7EB;
+    --input: #E5E7EB;
+    --ring: #FF6B2C;
+    --radius: 12px;
+
+    /* Trading specific colors */
+    --profit: #16A34A;
+    --loss: #DC2626;
+
+    /* Status colors */
+    --status-connected: #16A34A;
+    --status-delayed: #F59E0B;
+    --status-offline: #DC2626;
+    --status-pending: #64748B;
+
+    /* Chart colors */
+    --chart-1: #FF6B2C;
+    --chart-2: #111B2E;
+    --chart-3: #64748B;
+    --chart-4: #16A34A;
+    --chart-5: #DC2626;
+
+    /* Sidebar for admin */
+    --sidebar: #FFFFFF;
+    --sidebar-foreground: #111B2E;
+    --sidebar-primary: #FF6B2C;
+    --sidebar-primary-foreground: #FFFFFF;
+    --sidebar-accent: #F6F7F9;
+    --sidebar-accent-foreground: #111B2E;
+    --sidebar-border: #E5E7EB;
+    --sidebar-ring: #FF6B2C;
+  }
+  .dark {
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.922 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: oklch(1 0 0 / 10%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --chart-1: oklch(0.87 0 0);
+    --chart-2: oklch(0.556 0 0);
+    --chart-3: oklch(0.439 0 0);
+    --chart-4: oklch(0.371 0 0);
+    --chart-5: oklch(0.269 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.488 0.243 264.376);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 10%);
+    --sidebar-ring: oklch(0.556 0 0);
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .bg-page {
+    background-color: #F6F7F9;
+  }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
