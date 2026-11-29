@@ -20,14 +20,14 @@ export async function login(formData: FormData) {
 
   if (profileError || !profiles || profiles.length === 0) {
     console.log('Profile not found');
-    redirect('/auth/login?error=' + encodeURIComponent('Invalid username or password'));
+    return { error: 'Invalid username or password' };
   }
 
   const profile = profiles[0];
 
   if (!profile.is_active) {
     console.log('Account disabled');
-    redirect('/auth/login?error=' + encodeURIComponent('Account is disabled'));
+    return { error: 'Account is disabled' };
   }
 
   console.log('Attempting auth with email:', profile.email);
@@ -40,18 +40,16 @@ export async function login(formData: FormData) {
 
   if (error) {
     console.log('Auth error:', error);
-    redirect('/auth/login?error=' + encodeURIComponent('Invalid username or password'));
+    return { error: 'Invalid username or password' };
   }
 
   console.log('Login successful, role:', profile.role);
 
   revalidatePath('/', 'layout');
 
-  if (profile.role === 'admin') {
-    redirect('/admin');
-  } else {
-    redirect('/dashboard');
-  }
+  // Return success with redirect path instead of redirecting
+  const redirectPath = profile.role === 'admin' ? '/admin' : '/dashboard';
+  return { success: true, redirectTo: redirectPath };
 }
 
 // Admin-only: Create new user

@@ -1,15 +1,35 @@
+'use client';
+
+import { useState, Suspense } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { login } from '@/app/actions/auth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
-import Link from 'next/link';
 
-export default async function LoginPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ error?: string; message?: string }>;
-}) {
-  const params = await searchParams;
+function LoginForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const [error, setError] = useState<string>(searchParams.get('error') || '');
+  const [loading, setLoading] = useState(false);
+
+  async function handleSubmit(formData: FormData) {
+    setLoading(true);
+    setError('');
+
+    const result = await login(formData);
+
+    if (result?.error) {
+      setError(result.error);
+      setLoading(false);
+      return;
+    }
+
+    if (result?.success && result?.redirectTo) {
+      // Use window.location for full page reload to ensure session is picked up
+      window.location.href = result.redirectTo;
+    }
+  }
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-gray-50 to-gray-100">
@@ -21,17 +41,12 @@ export default async function LoginPage({
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
-          {params.error && (
+          {error && (
             <div className="p-3 rounded-lg bg-red-50 border border-red-200">
-              <p className="text-sm text-red-800">{params.error}</p>
+              <p className="text-sm text-red-800">{error}</p>
             </div>
           )}
-          {params.message && (
-            <div className="p-3 rounded-lg bg-blue-50 border border-blue-200">
-              <p className="text-sm text-blue-800">{params.message}</p>
-            </div>
-          )}
-          <form action={login} className="space-y-4">
+          <form action={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <label htmlFor="username" className="text-sm font-medium text-foreground">
                 Username
@@ -44,6 +59,7 @@ export default async function LoginPage({
                 required
                 autoComplete="username"
                 className="h-10"
+                disabled={loading}
               />
             </div>
             <div className="space-y-2">
@@ -58,10 +74,15 @@ export default async function LoginPage({
                 required
                 autoComplete="current-password"
                 className="h-10"
+                disabled={loading}
               />
             </div>
-            <Button type="submit" className="w-full h-10 bg-orange hover:bg-orange-600 text-white font-medium">
-              Sign in
+            <Button
+              type="submit"
+              className="w-full h-10 bg-orange hover:bg-orange-600 text-white font-medium"
+              disabled={loading}
+            >
+              {loading ? 'Signing in...' : 'Sign in'}
             </Button>
           </form>
         </CardContent>
@@ -72,5 +93,21 @@ export default async function LoginPage({
         </CardFooter>
       </Card>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-gray-50 to-gray-100">
+        <Card className="w-full max-w-md">
+          <CardContent className="p-8">
+            <p className="text-center">Loading...</p>
+          </CardContent>
+        </Card>
+      </div>
+    }>
+      <LoginForm />
+    </Suspense>
   );
 }
