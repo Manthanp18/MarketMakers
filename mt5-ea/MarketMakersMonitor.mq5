@@ -164,7 +164,8 @@ string GetRecentDeals()
    int dealsCount = 0;
 
    // Select deals history
-   datetime fromTime = g_lastDealTime > 0 ? g_lastDealTime : TimeCurrent() - 86400; // Last 24h if first run
+   // On first run, fetch last 30 days. After that, fetch only new deals since last update.
+   datetime fromTime = g_lastDealTime > 0 ? g_lastDealTime : TimeCurrent() - (86400 * 30); // Last 30 days if first run
    datetime toTime = TimeCurrent();
 
    if(!HistorySelect(fromTime, toTime))
