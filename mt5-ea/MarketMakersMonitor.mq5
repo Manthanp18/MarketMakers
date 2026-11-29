@@ -192,27 +192,29 @@ string GetRecentDeals()
          if(dealsCount > 0)
             dealsJSON += ",";
 
+         long dealTimeMsc = HistoryDealGetInteger(ticket, DEAL_TIME_MSC);
+         datetime dealTime = (datetime)HistoryDealGetInteger(ticket, DEAL_TIME);
+
          dealsJSON += "{";
          dealsJSON += "\"ticket\":" + IntegerToString(ticket) + ",";
          dealsJSON += "\"order_ticket\":" + IntegerToString(HistoryDealGetInteger(ticket, DEAL_ORDER)) + ",";
-         dealsJSON += "\"position_id\":" + IntegerToString(HistoryDealGetInteger(ticket, DEAL_POSITION_ID)) + ",";
+         dealsJSON += "\"symbol\":\"" + HistoryDealGetString(ticket, DEAL_SYMBOL) + "\",";
          dealsJSON += "\"deal_type\":\"" + EnumToString(dealType) + "\",";
          dealsJSON += "\"entry_type\":\"" + EnumToString(entry) + "\",";
-         dealsJSON += "\"symbol\":\"" + HistoryDealGetString(ticket, DEAL_SYMBOL) + "\",";
          dealsJSON += "\"volume\":" + DoubleToString(HistoryDealGetDouble(ticket, DEAL_VOLUME), 2) + ",";
-         dealsJSON += "\"open_price\":" + DoubleToString(HistoryDealGetDouble(ticket, DEAL_PRICE), 5) + ",";
-         dealsJSON += "\"close_time\":\"" + TimeToString(HistoryDealGetInteger(ticket, DEAL_TIME), TIME_DATE|TIME_SECONDS) + "Z\",";
+         dealsJSON += "\"price\":" + DoubleToString(HistoryDealGetDouble(ticket, DEAL_PRICE), 8) + ",";
          dealsJSON += "\"profit\":" + DoubleToString(HistoryDealGetDouble(ticket, DEAL_PROFIT), 2) + ",";
-         dealsJSON += "\"commission\":" + DoubleToString(HistoryDealGetDouble(ticket, DEAL_COMMISSION), 2) + ",";
          dealsJSON += "\"swap\":" + DoubleToString(HistoryDealGetDouble(ticket, DEAL_SWAP), 2) + ",";
-         dealsJSON += "\"comment\":\"" + EscapeJSON(HistoryDealGetString(ticket, DEAL_COMMENT)) + "\",";
-         dealsJSON += "\"magic_number\":" + IntegerToString(HistoryDealGetInteger(ticket, DEAL_MAGIC));
+         dealsJSON += "\"commission\":" + DoubleToString(HistoryDealGetDouble(ticket, DEAL_COMMISSION), 2) + ",";
+         dealsJSON += "\"fee\":" + DoubleToString(HistoryDealGetDouble(ticket, DEAL_FEE), 2) + ",";
+         dealsJSON += "\"time_msc\":" + IntegerToString(dealTimeMsc) + ",";
+         dealsJSON += "\"deal_time\":\"" + TimeToString(dealTime, TIME_DATE|TIME_SECONDS) + "Z\",";
+         dealsJSON += "\"comment\":\"" + EscapeJSON(HistoryDealGetString(ticket, DEAL_COMMENT)) + "\"";
          dealsJSON += "}";
 
          dealsCount++;
 
          // Update last deal time
-         datetime dealTime = (datetime)HistoryDealGetInteger(ticket, DEAL_TIME);
          if(dealTime > g_lastDealTime)
             g_lastDealTime = dealTime;
         }
