@@ -19,7 +19,9 @@ import { Download, Plus } from 'lucide-react';
 import Link from 'next/link';
 
 export default async function AdminOverviewPage() {
+  // Admin overview dashboard with charts and statistics
   const supabase = await createClient();
+
 
   // Fetch overview data by currency
   const { data: currencyData } = await supabase.rpc('get_overview_by_currency');
