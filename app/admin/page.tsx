@@ -1,132 +1,224 @@
 import { createClient } from '@/lib/supabase/server';
+import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Users, Wallet, PackageOpen, TrendingUp } from 'lucide-react';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '@/components/ui/table';
+import { Badge } from '@/components/ui/badge';
+import { CurrencySummaryCards } from '@/components/admin/currency-summary-cards';
+import { EquityPerformanceChart } from '@/components/admin/equity-performance-chart';
+import { AccountHealthChart } from '@/components/admin/account-health-chart';
+import { AccountAvatar } from '@/components/admin/account-avatar';
+import { formatCurrency, formatDate } from '@/lib/format';
+import { Download, Plus } from 'lucide-react';
+import Link from 'next/link';
 
-export default async function AdminPage() {
+export default async function AdminOverviewPage() {
   const supabase = await createClient();
 
-  // Fetch overview stats
-  const [usersResult, accountsResult, easResult] = await Promise.all([
-    supabase.from('profiles').select('id', { count: 'exact', head: true }),
-    supabase.from('mt5_accounts').select('id, status', { count: 'exact' }),
-    supabase.from('eas').select('id', { count: 'exact', head: true }),
-  ]);
+  // Fetch overview data by currency
+  const { data: currencyData } = await supabase.rpc('get_overview_by_currency');
 
-  const totalUsers = usersResult.count || 0;
-  const totalAccounts = accountsResult.count || 0;
-  const totalEAs = easResult.count || 0;
-  const connectedAccounts = accountsResult.data?.filter(a => a.status === 'connected').length || 0;
+  // Fetch account health stats
+  const { data: healthStats } = await supabase.rpc('get_account_health_stats');
+
+  // Fetch equity history for the first currency (default to USD or first available)
+  const defaultCurrency = currencyData?.find((c: any) => c.currency === 'USD')?.currency || currencyData?.[0]?.currency || 'USD';
+  const { data: equityHistory } = await supabase.rpc('get_equity_history', {
+    p_currency: defaultCurrency,
+    p_days: 90, // Fetch 90 days for all time period options
+  });
+
+  // Fetch all trading accounts for the table
+  const { data: allAccounts } = await supabase.rpc('get_all_trading_accounts');
+
+  // Calculate current and previous equity for the chart
+  const currentCurrencyData = currencyData?.find((c: any) => c.currency === defaultCurrency);
+  const currentEquity = currentCurrencyData?.total_equity || 0;
+
+  // Get equity from 30 days ago for percentage calculation
+  const equityHistory30DaysAgo = equityHistory && equityHistory.length > 30
+    ? equityHistory[equityHistory.length - 30]
+    : equityHistory?.[0];
+  const previousEquity = equityHistory30DaysAgo?.total_equity || currentEquity;
 
   return (
     <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-display font-bold text-navy">Overview</h1>
-        <p className="text-muted-foreground">
-          Welcome to the Market Makers admin panel
-        </p>
+      {/* Header */}
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-display font-bold text-navy">Overview</h1>
+          <p className="text-muted-foreground">
+            Monitor trading activity and account health across your workspace.
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <Button variant="outline" className="flex items-center gap-2">
+            <Download className="h-4 w-4" />
+            Export accounts
+          </Button>
+          <Link href="/admin/accounts/add">
+            <Button className="bg-blue-600 hover:bg-blue-700 flex items-center gap-2">
+              <Plus className="h-4 w-4" />
+              Add trading account
+            </Button>
+          </Link>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Users</CardTitle>
-            <Users className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{totalUsers}</div>
-            <p className="text-xs text-muted-foreground">
-              Registered accounts
-            </p>
-          </CardContent>
-        </Card>
+      {/* Currency Summary Cards */}
+      {currencyData && currencyData.map((data: any) => (
+        <CurrencySummaryCards key={data.currency} data={data} />
+      ))}
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">MT5 Accounts</CardTitle>
-            <Wallet className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{totalAccounts}</div>
-            <p className="text-xs text-muted-foreground">
-              {connectedAccounts} connected
-            </p>
-          </CardContent>
-        </Card>
+      {/* Equity Performance Chart and Account Health */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2">
+          {equityHistory && currentCurrencyData && (
+            <EquityPerformanceChart
+              data={equityHistory}
+              currency={defaultCurrency}
+              currentEquity={currentEquity}
+              previousEquity={previousEquity}
+              accountCount={currentCurrencyData.account_count}
+            />
+          )}
+        </div>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Expert Advisors</CardTitle>
-            <PackageOpen className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{totalEAs}</div>
-            <p className="text-xs text-muted-foreground">
-              Products listed
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">System Status</CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold text-profit">Operational</div>
-            <p className="text-xs text-muted-foreground">
-              All systems running
-            </p>
-          </CardContent>
-        </Card>
+        <div>
+          {healthStats && healthStats.length > 0 && (
+            <AccountHealthChart stats={healthStats[0]} />
+          )}
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Activity</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              Activity logs will appear here
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader>
-            <CardTitle>Quick Actions</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-2">
-            <a
-              href="/admin/users"
-              className="block p-3 rounded-lg border hover:bg-muted transition-colors"
-            >
-              <div className="font-medium">Manage Users</div>
-              <div className="text-sm text-muted-foreground">
-                View and manage user accounts
-              </div>
-            </a>
-            <a
-              href="/admin/eas"
-              className="block p-3 rounded-lg border hover:bg-muted transition-colors"
-            >
-              <div className="font-medium">Manage EAs</div>
-              <div className="text-sm text-muted-foreground">
-                Add or edit Expert Advisor products
-              </div>
-            </a>
-            <a
-              href="/admin/accounts"
-              className="block p-3 rounded-lg border hover:bg-muted transition-colors"
-            >
-              <div className="font-medium">MT5 Accounts</div>
-              <div className="text-sm text-muted-foreground">
-                Monitor client trading accounts
-              </div>
-            </a>
-          </CardContent>
-        </Card>
-      </div>
+      {/* Trading Accounts Table */}
+      <Card>
+        <CardHeader className="flex flex-row items-center justify-between">
+          <CardTitle>Trading accounts</CardTitle>
+          <Link href="/admin/accounts">
+            <Button variant="link" className="text-blue-600">
+              View all accounts →
+            </Button>
+          </Link>
+        </CardHeader>
+        <CardContent>
+          {allAccounts && allAccounts.length > 0 ? (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Account</TableHead>
+                  <TableHead>Broker</TableHead>
+                  <TableHead className="text-right">Balance</TableHead>
+                  <TableHead className="text-right">Equity</TableHead>
+                  <TableHead className="text-right">30-day net P/L</TableHead>
+                  <TableHead className="text-right">Today&apos;s P/L</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead className="text-right">Actions</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {allAccounts.slice(0, 10).map((account: any) => (
+                  <TableRow key={account.id}>
+                    <TableCell>
+                      <div className="flex items-center gap-3">
+                        <AccountAvatar
+                          accountName={account.account_name || 'Unnamed'}
+                          accountNumber={account.account_number}
+                          className="w-10 h-10"
+                        />
+                        <div>
+                          <div className="font-medium">
+                            {account.account_name || 'Unnamed'}
+                          </div>
+                          <div className="text-sm text-muted-foreground">
+                            #{account.account_number}
+                          </div>
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell>{account.broker || 'N/A'}</TableCell>
+                    <TableCell className="text-right font-mono">
+                      {account.balance ? formatCurrency(account.balance) : '$0.00'}
+                    </TableCell>
+                    <TableCell className="text-right font-mono">
+                      {account.equity ? formatCurrency(account.equity) : '$0.00'}
+                    </TableCell>
+                    <TableCell className="text-right font-mono">
+                      <span
+                        className={
+                          account.pnl_30_days && account.pnl_30_days > 0
+                            ? 'text-profit'
+                            : account.pnl_30_days && account.pnl_30_days < 0
+                            ? 'text-loss'
+                            : ''
+                        }
+                      >
+                        {account.pnl_30_days
+                          ? (account.pnl_30_days > 0 ? '+' : '') + formatCurrency(account.pnl_30_days)
+                          : '$0.00'}
+                      </span>
+                    </TableCell>
+                    <TableCell className="text-right font-mono">
+                      <span
+                        className={
+                          account.pnl_today && account.pnl_today > 0
+                            ? 'text-profit'
+                            : account.pnl_today && account.pnl_today < 0
+                            ? 'text-loss'
+                            : ''
+                        }
+                      >
+                        {account.pnl_today
+                          ? (account.pnl_today > 0 ? '+' : '') + formatCurrency(account.pnl_today)
+                          : '$0.00'}
+                      </span>
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        className={
+                          account.status === 'connected'
+                            ? 'bg-green-100 text-green-700 hover:bg-green-100'
+                            : account.status === 'pending'
+                            ? 'bg-blue-100 text-blue-700 hover:bg-blue-100'
+                            : account.status === 'delayed'
+                            ? 'bg-yellow-100 text-yellow-700 hover:bg-yellow-100'
+                            : 'bg-gray-100 text-gray-700 hover:bg-gray-100'
+                        }
+                      >
+                        {account.status}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      <div className="flex justify-end gap-2">
+                        <Link href={`/admin/accounts/${account.id}/access`}>
+                          <Button variant="ghost" size="sm">
+                            Manage access
+                          </Button>
+                        </Link>
+                        <Link href={`/admin/accounts/${account.id}/edit`}>
+                          <Button variant="ghost" size="sm">
+                            Edit
+                          </Button>
+                        </Link>
+                      </div>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          ) : (
+            <div className="text-center py-8 text-muted-foreground">
+              No trading accounts found. Add your first account to get started.
+            </div>
+          )}
+        </CardContent>
+      </Card>
     </div>
   );
 }
