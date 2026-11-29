@@ -54,7 +54,7 @@ export default async function DashboardPage() {
           mt5_accounts (account_number, account_name)
         `)
         .in('account_id', accountIds)
-        .order('close_time', { ascending: false })
+        .order('deal_time', { ascending: false })
         .limit(10)
     : { data: null };
 
@@ -243,7 +243,7 @@ export default async function DashboardPage() {
                       </span>
                     </TableCell>
                     <TableCell>
-                      {deal.close_time ? formatDate(deal.close_time) : 'Open'}
+                      {deal.deal_time ? formatDate(deal.deal_time) : 'Unknown'}
                     </TableCell>
                   </TableRow>
                 ))}
