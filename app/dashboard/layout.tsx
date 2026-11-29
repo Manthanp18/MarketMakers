@@ -21,16 +21,13 @@ export default async function DashboardLayout({
         <div className="flex h-16 items-center justify-between px-6">
           <Link href="/dashboard" className="flex items-center gap-3">
             <Image
-              src="/logo.svg"
-              alt="Market Makers Icon"
-              width={40}
+              src="/market-makers-logo-white.png"
+              alt="Market Makers"
+              width={180}
               height={40}
-              className="w-10 h-10"
+              className="h-10 w-auto"
               priority
             />
-            <span className="text-xl font-display font-bold text-navy">
-              Market Makers
-            </span>
           </Link>
           <UserMenu user={user} />
         </div>

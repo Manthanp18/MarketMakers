@@ -35,19 +35,14 @@ export default async function AdminLayout({
           <div className="flex items-center gap-4">
             <Link href="/admin" className="flex items-center gap-3">
               <Image
-                src="/logo.svg"
-                alt="Market Makers Icon"
-                width={40}
+                src="/market-makers-logo-white.png"
+                alt="Market Makers"
+                width={180}
                 height={40}
-                className="w-10 h-10"
+                className="h-10 w-auto"
                 priority
               />
-              <div className="flex flex-col">
-                <span className="text-xl font-display font-bold text-navy leading-tight">
-                  Market Makers
-                </span>
-                <span className="text-xs text-muted-foreground">Admin Panel</span>
-              </div>
+              <span className="text-xs text-muted-foreground ml-2">Admin Panel</span>
             </Link>
           </div>
           <UserMenu user={user} />

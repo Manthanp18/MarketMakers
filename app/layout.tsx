@@ -9,9 +9,9 @@ export const metadata: Metadata = {
   title: "Market Makers Incorporation",
   description: "Professional algo-trading solutions and MT5 Expert Advisors",
   icons: {
-    icon: '/logo.svg',
-    shortcut: '/logo.svg',
-    apple: '/logo.svg',
+    icon: '/market-makers-logo-white.png',
+    shortcut: '/market-makers-logo-white.png',
+    apple: '/market-makers-logo-white.png',
   },
 };
 
