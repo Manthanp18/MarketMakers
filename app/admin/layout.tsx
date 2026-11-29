@@ -37,13 +37,13 @@ export default async function AdminLayout({
               <Image
                 src="/logo.svg"
                 alt="Market Makers Icon"
-                width={32}
-                height={32}
-                className="w-8 h-8"
+                width={40}
+                height={40}
+                className="w-10 h-10"
                 priority
               />
               <div className="flex flex-col">
-                <span className="text-lg font-display font-bold text-navy leading-tight">
+                <span className="text-xl font-display font-bold text-navy leading-tight">
                   Market Makers
                 </span>
                 <span className="text-xs text-muted-foreground">Admin Panel</span>

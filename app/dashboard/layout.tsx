@@ -1,8 +1,8 @@
-import { getUser } from '@/app/actions/auth';
-import { UserMenu } from '@/components/user-menu';
-import { redirect } from 'next/navigation';
-import Image from 'next/image';
-import Link from 'next/link';
+import { getUser } from "@/app/actions/auth";
+import { UserMenu } from "@/components/user-menu";
+import { redirect } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 
 export default async function DashboardLayout({
   children,
@@ -12,7 +12,7 @@ export default async function DashboardLayout({
   const user = await getUser();
 
   if (!user) {
-    redirect('/auth/login');
+    redirect("/auth/login");
   }
 
   return (
@@ -23,12 +23,12 @@ export default async function DashboardLayout({
             <Image
               src="/logo.svg"
               alt="Market Makers Icon"
-              width={32}
-              height={32}
-              className="w-8 h-8"
+              width={40}
+              height={40}
+              className="w-10 h-10"
               priority
             />
-            <span className="text-lg font-display font-bold text-navy">
+            <span className="text-xl font-display font-bold text-navy">
               Market Makers
             </span>
           </Link>
