@@ -19,33 +19,24 @@ export default async function DashboardPage() {
 
   const supabase = await createClient();
 
-  // Fetch user's MT5 accounts
-  const { data: accounts } = await supabase
-    .from('mt5_accounts')
-    .select('*')
-    .eq('user_id', user.id)
-    .order('created_at', { ascending: false });
+  // Fetch user's assigned MT5 accounts using the account_access table
+  const { data: accounts } = await supabase.rpc('get_user_assigned_accounts', {
+    p_user_id: user.id
+  });
 
   // Calculate overall stats
   let totalEquity = 0;
   let totalProfit = 0;
+  let total30DayPnL = 0;
+  let totalTodayPnL = 0;
   let connectedAccounts = 0;
 
   if (accounts) {
     for (const account of accounts) {
-      // Get latest snapshot for each account
-      const { data: snapshot } = await supabase
-        .from('account_snapshots')
-        .select('equity, profit')
-        .eq('account_id', account.id)
-        .order('snapshot_time', { ascending: false })
-        .limit(1)
-        .single();
-
-      if (snapshot) {
-        totalEquity += snapshot.equity;
-        totalProfit += snapshot.profit;
-      }
+      totalEquity += Number(account.equity) || 0;
+      totalProfit += Number(account.profit) || 0;
+      total30DayPnL += Number(account.pnl_30_days) || 0;
+      totalTodayPnL += Number(account.pnl_today) || 0;
 
       if (account.status === 'connected') {
         connectedAccounts++;
@@ -54,7 +45,7 @@ export default async function DashboardPage() {
   }
 
   // Get recent deals across all accounts
-  const accountIds = accounts?.map(a => a.id) || [];
+  const accountIds = accounts?.map((a: any) => a.id) || [];
   const { data: recentDeals } = accountIds.length > 0
     ? await supabase
         .from('deals')
@@ -93,19 +84,19 @@ export default async function DashboardPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Floating P/L</CardTitle>
-            {totalProfit >= 0 ? (
+            <CardTitle className="text-sm font-medium">30-Day P/L</CardTitle>
+            {total30DayPnL >= 0 ? (
               <TrendingUp className="h-4 w-4 text-profit" />
             ) : (
               <TrendingDown className="h-4 w-4 text-loss" />
             )}
           </CardHeader>
           <CardContent>
-            <div className={`text-2xl font-bold ${totalProfit >= 0 ? 'text-profit' : 'text-loss'}`}>
-              {formatCurrency(totalProfit, 'USD', true)}
+            <div className={`text-2xl font-bold ${total30DayPnL >= 0 ? 'text-profit' : 'text-loss'}`}>
+              {formatCurrency(total30DayPnL, 'USD', true)}
             </div>
             <p className="text-xs text-muted-foreground">
-              Current open positions
+              Last 30 days performance
             </p>
           </CardContent>
         </Card>
@@ -125,13 +116,19 @@ export default async function DashboardPage() {
 
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Recent Trades</CardTitle>
-            <TrendingUp className="h-4 w-4 text-muted-foreground" />
+            <CardTitle className="text-sm font-medium">Today&apos;s P/L</CardTitle>
+            {totalTodayPnL >= 0 ? (
+              <TrendingUp className="h-4 w-4 text-profit" />
+            ) : (
+              <TrendingDown className="h-4 w-4 text-loss" />
+            )}
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{recentDeals?.length || 0}</div>
+            <div className={`text-2xl font-bold ${totalTodayPnL >= 0 ? 'text-profit' : 'text-loss'}`}>
+              {formatCurrency(totalTodayPnL, 'USD', true)}
+            </div>
             <p className="text-xs text-muted-foreground">
-              Last 10 closed positions
+              Today&apos;s performance
             </p>
           </CardContent>
         </Card>
@@ -149,28 +146,40 @@ export default async function DashboardPage() {
                 <TableRow>
                   <TableHead>Account</TableHead>
                   <TableHead>Broker</TableHead>
-                  <TableHead>Currency</TableHead>
+                  <TableHead className="text-right">Balance</TableHead>
+                  <TableHead className="text-right">Equity</TableHead>
+                  <TableHead className="text-right">30-day P/L</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Last Update</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {accounts.map((account) => (
+                {accounts.map((account: any) => (
                   <TableRow key={account.id}>
                     <TableCell>
                       <div>
-                        <div className="font-medium font-mono">
-                          {account.account_number}
+                        <div className="font-medium">{account.account_name || 'Unnamed'}</div>
+                        <div className="text-sm text-muted-foreground font-mono">
+                          #{account.account_number}
                         </div>
-                        {account.account_name && (
-                          <div className="text-sm text-muted-foreground">
-                            {account.account_name}
-                          </div>
-                        )}
                       </div>
                     </TableCell>
                     <TableCell>{account.broker || 'N/A'}</TableCell>
-                    <TableCell>{account.currency}</TableCell>
+                    <TableCell className="text-right font-mono">
+                      {formatCurrency(account.balance || 0)}
+                    </TableCell>
+                    <TableCell className="text-right font-mono">
+                      {formatCurrency(account.equity || 0)}
+                    </TableCell>
+                    <TableCell className="text-right font-mono">
+                      <span
+                        className={`${
+                          (account.pnl_30_days || 0) >= 0 ? 'text-profit' : 'text-loss'
+                        }`}
+                      >
+                        {formatCurrency(account.pnl_30_days || 0, 'USD', true)}
+                      </span>
+                    </TableCell>
                     <TableCell>
                       <span
                         className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${

@@ -76,11 +76,15 @@ export default async function AccountsPage() {
                       {account.equity ? formatCurrency(account.equity) : '$0.00'}
                     </TableCell>
                     <TableCell className="text-right font-mono">
-                      <span className={account.profit && account.profit > 0 ? 'text-profit' : account.profit && account.profit < 0 ? 'text-loss' : ''}>
-                        {account.profit ? formatCurrency(account.profit) : '$0.00'}
+                      <span className={account.pnl_30_days && account.pnl_30_days > 0 ? 'text-profit' : account.pnl_30_days && account.pnl_30_days < 0 ? 'text-loss' : ''}>
+                        {account.pnl_30_days ? formatCurrency(account.pnl_30_days) : '$0.00'}
                       </span>
                     </TableCell>
-                    <TableCell className="text-right font-mono">$0.00</TableCell>
+                    <TableCell className="text-right font-mono">
+                      <span className={account.pnl_today && account.pnl_today > 0 ? 'text-profit' : account.pnl_today && account.pnl_today < 0 ? 'text-loss' : ''}>
+                        {account.pnl_today ? formatCurrency(account.pnl_today) : '$0.00'}
+                      </span>
+                    </TableCell>
                     <TableCell>
                       <Badge className={getStatusColor(account.status)}>
                         {account.status}

@@ -89,7 +89,7 @@ export default async function UsersPage() {
                         {userData.is_active ? 'Active' : 'Disabled'}
                       </Badge>
                     </TableCell>
-                    <TableCell className="font-medium">0</TableCell>
+                    <TableCell className="font-medium">{userData.account_count || 0}</TableCell>
                     <TableCell className="text-right space-x-2">
                       <Link href={`/admin/users/${userData.id}/manage`}>
                         <Button variant="outline" size="sm">
