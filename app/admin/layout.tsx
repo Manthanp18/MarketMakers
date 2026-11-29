@@ -2,6 +2,8 @@ import { getUser } from '@/app/actions/auth';
 import { UserMenu } from '@/components/user-menu';
 import { AdminSidebar } from '@/components/admin-sidebar';
 import { redirect } from 'next/navigation';
+import Image from 'next/image';
+import Link from 'next/link';
 
 export default async function AdminLayout({
   children,
@@ -31,9 +33,17 @@ export default async function AdminLayout({
       <header className="sticky top-0 z-50 w-full border-b bg-card">
         <div className="container flex h-16 items-center justify-between px-4">
           <div className="flex items-center gap-6">
-            <h1 className="text-xl font-display font-bold text-navy">
-              Market Makers Admin
-            </h1>
+            <Link href="/admin">
+              <Image
+                src="/logo.svg"
+                alt="Market Makers"
+                width={180}
+                height={40}
+                className="h-10 w-auto"
+                priority
+              />
+            </Link>
+            <span className="text-sm font-medium text-muted-foreground">Admin Panel</span>
           </div>
           <UserMenu user={user} />
         </div>

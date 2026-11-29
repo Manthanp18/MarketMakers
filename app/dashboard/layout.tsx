@@ -1,6 +1,8 @@
 import { getUser } from '@/app/actions/auth';
 import { UserMenu } from '@/components/user-menu';
 import { redirect } from 'next/navigation';
+import Image from 'next/image';
+import Link from 'next/link';
 
 export default async function DashboardLayout({
   children,
@@ -18,9 +20,16 @@ export default async function DashboardLayout({
       <header className="sticky top-0 z-50 w-full border-b bg-card">
         <div className="container flex h-16 items-center justify-between px-4">
           <div className="flex items-center gap-6">
-            <h1 className="text-xl font-display font-bold text-navy">
-              Market Makers
-            </h1>
+            <Link href="/dashboard">
+              <Image
+                src="/logo.svg"
+                alt="Market Makers"
+                width={180}
+                height={40}
+                className="h-10 w-auto"
+                priority
+              />
+            </Link>
           </div>
           <UserMenu user={user} />
         </div>
