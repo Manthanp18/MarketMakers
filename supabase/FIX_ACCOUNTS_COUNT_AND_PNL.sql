@@ -1,7 +1,9 @@
 -- Fix user accounts count and add P/L calculations
 -- Run this in Supabase SQL Editor
 
--- 1. Update get_all_users to include account count
+-- 1. Drop and recreate get_all_users to include account count
+DROP FUNCTION IF EXISTS public.get_all_users();
+
 CREATE OR REPLACE FUNCTION public.get_all_users()
 RETURNS TABLE (
   id uuid,
@@ -35,7 +37,9 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
--- 2. Update get_all_trading_accounts to include P/L calculations
+-- 2. Drop and recreate get_all_trading_accounts to include P/L calculations
+DROP FUNCTION IF EXISTS public.get_all_trading_accounts();
+
 CREATE OR REPLACE FUNCTION public.get_all_trading_accounts()
 RETURNS TABLE (
   id uuid,
@@ -107,6 +111,8 @@ END;
 $$ LANGUAGE plpgsql SECURITY DEFINER;
 
 -- 3. Create function to get user's assigned accounts (for client dashboard)
+DROP FUNCTION IF EXISTS public.get_user_assigned_accounts(uuid);
+
 CREATE OR REPLACE FUNCTION public.get_user_assigned_accounts(p_user_id uuid)
 RETURNS TABLE (
   id uuid,
