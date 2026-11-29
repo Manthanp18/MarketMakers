@@ -51,13 +51,13 @@ export default async function AccountsPage() {
                   <TableHead className="text-right">Balance</TableHead>
                   <TableHead className="text-right">Equity</TableHead>
                   <TableHead className="text-right">30-day net P/L</TableHead>
-                  <TableHead className="text-right">Today's P&L</TableHead>
+                  <TableHead className="text-right">Today&apos;s P&L</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {accounts.map((account) => (
+                {accounts.map((account: any) => (
                   <TableRow key={account.id}>
                     <TableCell>
                       <div>

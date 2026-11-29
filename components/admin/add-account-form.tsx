@@ -49,7 +49,7 @@ export function AddAccountForm({ users }: AddAccountFormProps) {
         <CardHeader>
           <CardTitle className="text-profit">Account Created Successfully!</CardTitle>
           <CardDescription>
-            Your trading account has been created. Save the API key below - you'll need it for your EA.
+            Your trading account has been created. Save the API key below - you&apos;ll need it for your EA.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -59,7 +59,7 @@ export function AddAccountForm({ users }: AddAccountFormProps) {
               {apiKey}
             </code>
             <p className="text-xs text-muted-foreground mt-2">
-              ⚠️ Store this securely - it won't be shown again!
+              ⚠️ Store this securely - it won&apos;t be shown again!
             </p>
           </div>
           <div className="flex gap-2">

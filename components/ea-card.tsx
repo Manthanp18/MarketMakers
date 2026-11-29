@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -15,11 +16,12 @@ export function EACard({ ea }: EACardProps) {
   return (
     <Card className="overflow-hidden hover:shadow-lg transition-shadow">
       {ea.image_url && (
-        <div className="aspect-video bg-gradient-to-br from-navy/5 to-orange/5 flex items-center justify-center">
-          <img
+        <div className="aspect-video bg-gradient-to-br from-navy/5 to-orange/5 flex items-center justify-center relative">
+          <Image
             src={ea.image_url}
             alt={ea.name}
-            className="w-full h-full object-cover"
+            fill
+            className="object-cover"
           />
         </div>
       )}

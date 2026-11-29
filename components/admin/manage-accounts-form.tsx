@@ -88,7 +88,7 @@ export function ManageAccountsForm({
             {availableAccounts.length > 0 ? (
               <Select
                 value={selectedAccount}
-                onValueChange={setSelectedAccount}
+                onValueChange={(value) => setSelectedAccount(value || '')}
                 disabled={loading}
               >
                 <SelectTrigger>

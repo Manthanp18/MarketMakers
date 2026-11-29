@@ -64,7 +64,7 @@ export default async function UsersPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {users.map((userData) => (
+                {users.map((userData: any) => (
                   <TableRow key={userData.id}>
                     <TableCell>
                       <div>
