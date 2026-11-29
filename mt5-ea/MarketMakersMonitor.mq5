@@ -10,8 +10,8 @@
 
 //--- Input parameters
 input string API_KEY = "";              // API Key (get from admin panel)
-input string API_URL = "https://your-domain.vercel.app/api/ingest";  // API endpoint
-input int UPDATE_INTERVAL = 300;       // Update interval in seconds (default: 5 minutes)
+input string API_URL = "https://market-makers-pi.vercel.app/api/ingest";  // API endpoint
+input int UPDATE_INTERVAL = 60;        // Update interval in seconds (default: 1 minute)
 input int MAX_DEALS_PER_REQUEST = 50;  // Maximum deals to send per request
 input bool ENABLE_LOGGING = true;      // Enable detailed logging
 
@@ -135,20 +135,15 @@ string BuildJSONPayload()
    // API Key
    json += "\"api_key\":\"" + API_KEY + "\",";
 
-   // Account information
-   json += "\"account_number\":" + IntegerToString(AccountInfoInteger(ACCOUNT_LOGIN)) + ",";
-   json += "\"broker\":\"" + EscapeJSON(AccountInfoString(ACCOUNT_COMPANY)) + "\",";
-   json += "\"server\":\"" + EscapeJSON(AccountInfoString(ACCOUNT_SERVER)) + "\",";
-   json += "\"currency\":\"" + AccountInfoString(ACCOUNT_CURRENCY) + "\",";
-   json += "\"leverage\":" + IntegerToString(AccountInfoInteger(ACCOUNT_LEVERAGE)) + ",";
-
-   // Account metrics
+   // Snapshot object (account metrics)
+   json += "\"snapshot\":{";
    json += "\"balance\":" + DoubleToString(AccountInfoDouble(ACCOUNT_BALANCE), 2) + ",";
    json += "\"equity\":" + DoubleToString(AccountInfoDouble(ACCOUNT_EQUITY), 2) + ",";
    json += "\"margin\":" + DoubleToString(AccountInfoDouble(ACCOUNT_MARGIN), 2) + ",";
    json += "\"free_margin\":" + DoubleToString(AccountInfoDouble(ACCOUNT_MARGIN_FREE), 2) + ",";
    json += "\"margin_level\":" + DoubleToString(AccountInfoDouble(ACCOUNT_MARGIN_LEVEL), 2) + ",";
-   json += "\"profit\":" + DoubleToString(AccountInfoDouble(ACCOUNT_PROFIT), 2) + ",";
+   json += "\"profit\":" + DoubleToString(AccountInfoDouble(ACCOUNT_PROFIT), 2);
+   json += "},";
 
    // Recent deals
    json += "\"deals\":[";
