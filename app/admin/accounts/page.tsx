@@ -19,7 +19,13 @@ export default async function AccountsPage() {
   const supabase = await createClient();
 
   // Use the new function to get all trading accounts
-  const { data: accounts } = await supabase.rpc('get_all_trading_accounts');
+  const { data: accounts, error } = await supabase.rpc('get_all_trading_accounts');
+
+  console.log('Accounts fetch result:', {
+    accountsCount: accounts?.length,
+    error: error?.message,
+    accounts
+  });
 
   return (
     <div className="space-y-6">
@@ -37,6 +43,16 @@ export default async function AccountsPage() {
           </Button>
         </Link>
       </div>
+
+      {/* Debug Info */}
+      <Card className="border-yellow-200 bg-yellow-50">
+        <CardContent className="py-4">
+          <p className="text-sm">
+            <strong>Debug:</strong> Found {accounts?.length || 0} accounts
+            {error && <span className="text-red-600 ml-2">| Error: {error.message}</span>}
+          </p>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader>
