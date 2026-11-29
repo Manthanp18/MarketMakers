@@ -7,7 +7,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur">
       <div className="container mx-auto flex h-16 items-center justify-between px-6 max-w-7xl">
         <div className="flex items-center gap-12">
-          <Link href="/" className="flex items-center">
+          <Link href="/" className="flex items-center gap-3">
             <Image
               src="/market-makers-logo-white.png"
               alt="Market Makers"
@@ -16,6 +16,9 @@ export function SiteHeader() {
               className="h-10 w-auto"
               priority
             />
+            <span className="text-xl font-display font-bold text-navy">
+              Market Makers
+            </span>
           </Link>
           <nav className="hidden md:flex gap-8">
             <Link

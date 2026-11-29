@@ -42,7 +42,12 @@ export default async function AdminLayout({
                 className="h-10 w-auto"
                 priority
               />
-              <span className="text-xs text-muted-foreground ml-2">Admin Panel</span>
+              <div className="flex flex-col">
+                <span className="text-xl font-display font-bold text-navy leading-tight">
+                  Market Makers
+                </span>
+                <span className="text-xs text-muted-foreground">Admin Panel</span>
+              </div>
             </Link>
           </div>
           <UserMenu user={user} />

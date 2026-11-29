@@ -28,6 +28,9 @@ export default async function DashboardLayout({
               className="h-10 w-auto"
               priority
             />
+            <span className="text-xl font-display font-bold text-navy">
+              Market Makers
+            </span>
           </Link>
           <UserMenu user={user} />
         </div>
