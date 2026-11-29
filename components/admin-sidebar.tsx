@@ -51,20 +51,6 @@ export function AdminSidebar() {
 
   return (
     <div className="w-64 border-r bg-card min-h-[calc(100vh-4rem)] p-4">
-      {/* Logo */}
-      <div className="mb-6 px-3">
-        <Link href="/admin">
-          <Image
-            src="/logo.svg"
-            alt="Market Makers"
-            width={160}
-            height={36}
-            className="h-9 w-auto"
-            priority
-          />
-        </Link>
-      </div>
-
       <nav className="space-y-1">
         {navItems.map((item) => {
           const Icon = item.icon;

@@ -17,20 +17,21 @@ export default async function DashboardLayout({
 
   return (
     <div className="min-h-screen bg-page">
-      <header className="sticky top-0 z-50 w-full border-b bg-card">
-        <div className="container flex h-16 items-center justify-between px-4">
-          <div className="flex items-center gap-6">
-            <Link href="/dashboard">
-              <Image
-                src="/logo.svg"
-                alt="Market Makers"
-                width={180}
-                height={40}
-                className="h-10 w-auto"
-                priority
-              />
-            </Link>
-          </div>
+      <header className="sticky top-0 z-50 w-full border-b bg-card shadow-sm">
+        <div className="flex h-16 items-center justify-between px-6">
+          <Link href="/dashboard" className="flex items-center gap-3">
+            <Image
+              src="/logo.svg"
+              alt="Market Makers Icon"
+              width={32}
+              height={32}
+              className="w-8 h-8"
+              priority
+            />
+            <span className="text-lg font-display font-bold text-navy">
+              Market Makers
+            </span>
+          </Link>
           <UserMenu user={user} />
         </div>
       </header>
