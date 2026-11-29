@@ -100,26 +100,20 @@ export async function createUser(formData: FormData) {
 
   console.log('User created successfully:', authData.user.id);
 
-  // Manually create profile (don't rely on trigger)
+  // Create profile using RPC function that bypasses RLS
   const { error: profileError } = await adminSupabase
-    .from('profiles')
-    .insert({
-      id: authData.user.id,
-      username: username,
-      email: email,
-      full_name: full_name,
-      role: role,
-      is_active: true,
-      created_by: user.id,
+    .rpc('create_user_profile', {
+      p_user_id: authData.user.id,
+      p_username: username,
+      p_email: email,
+      p_full_name: full_name,
+      p_role: role,
+      p_created_by: user.id,
     });
 
   if (profileError) {
     console.log('Error creating profile:', profileError);
-    // Profile might already exist from trigger, that's okay
-    // Don't return error unless it's not a duplicate key error
-    if (!profileError.message?.includes('duplicate key')) {
-      return { error: 'User created but profile failed: ' + profileError.message };
-    }
+    return { error: 'User created but profile failed: ' + profileError.message };
   }
 
   console.log('Profile created successfully');
