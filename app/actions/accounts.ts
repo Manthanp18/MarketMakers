@@ -138,6 +138,75 @@ export async function getUserAccounts(userId: string) {
   return { accounts: data || [] };
 }
 
+// Update trading account details
+export async function updateTradingAccount(accountId: string, formData: FormData) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user || user.user_metadata?.role !== 'admin') {
+    return { error: 'Unauthorized' };
+  }
+
+  const accountName = formData.get('account_name') as string;
+  const broker = formData.get('broker') as string;
+  const server = formData.get('server') as string;
+  const currency = (formData.get('currency') as string) || 'USD';
+  const leverage = formData.get('leverage') ? parseInt(formData.get('leverage') as string) : null;
+
+  const adminSupabase = await createServiceRoleClient();
+
+  const { error } = await adminSupabase
+    .from('mt5_accounts')
+    .update({
+      account_name: accountName,
+      broker,
+      server,
+      currency,
+      leverage,
+    })
+    .eq('id', accountId);
+
+  if (error) {
+    console.error('Error updating account:', error);
+    return { error: error.message };
+  }
+
+  revalidatePath('/admin/accounts');
+  return { success: true };
+}
+
+// Delete trading account
+export async function deleteTradingAccount(accountId: string) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+
+  if (!user || user.user_metadata?.role !== 'admin') {
+    return { error: 'Unauthorized' };
+  }
+
+  const adminSupabase = await createServiceRoleClient();
+
+  // Delete all account access first
+  await adminSupabase
+    .from('account_access')
+    .delete()
+    .eq('account_id', accountId);
+
+  // Delete the account
+  const { error } = await adminSupabase
+    .from('mt5_accounts')
+    .delete()
+    .eq('id', accountId);
+
+  if (error) {
+    console.error('Error deleting account:', error);
+    return { error: error.message };
+  }
+
+  revalidatePath('/admin/accounts');
+  return { success: true };
+}
+
 // Update account status (for EA monitoring)
 export async function updateAccountStatus(
   accountId: string,

@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { formatDate, formatCurrency, getStatusColor } from '@/lib/format';
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
+import { AccountActionsMenu } from '@/components/admin/account-actions-menu';
 
 export default async function AccountsPage() {
   const supabase = await createClient();
@@ -85,17 +86,12 @@ export default async function AccountsPage() {
                         {account.status}
                       </Badge>
                     </TableCell>
-                    <TableCell className="text-right space-x-2">
-                      <Link href={`/admin/accounts/${account.id}/manage`}>
-                        <Button variant="outline" size="sm">
-                          Manage access
-                        </Button>
-                      </Link>
-                      <Link href={`/admin/accounts/${account.id}/edit`}>
-                        <Button variant="outline" size="sm">
-                          Edit
-                        </Button>
-                      </Link>
+                    <TableCell className="text-right">
+                      <AccountActionsMenu
+                        accountId={account.id}
+                        accountName={account.account_name || 'Unnamed'}
+                        accountNumber={account.account_number}
+                      />
                     </TableCell>
                   </TableRow>
                 ))}
