@@ -8,12 +8,19 @@ export async function middleware(request: NextRequest) {
   // Update session for auth
   const { supabaseResponse, user } = await updateSession(request);
 
+  console.log('Middleware check:', {
+    pathname,
+    hasUser: !!user,
+    userRole: user?.user_metadata?.role,
+    userEmail: user?.email
+  });
+
   // Protected routes
   const protectedPaths = ['/dashboard', '/admin'];
   const isProtectedPath = protectedPaths.some(path => pathname.startsWith(path));
 
   if (isProtectedPath && !user) {
-    // Redirect to login if not authenticated
+    console.log('Middleware: Protected path without user, redirecting to login');
     return NextResponse.redirect(new URL("/auth/login", request.url));
   }
 
@@ -23,7 +30,7 @@ export async function middleware(request: NextRequest) {
     const userRole = user.user_metadata?.role;
 
     if (userRole !== 'admin') {
-      // Redirect non-admin users to dashboard
+      console.log('Middleware: User is not admin, redirecting to dashboard');
       return NextResponse.redirect(new URL("/dashboard", request.url));
     }
   }

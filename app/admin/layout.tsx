@@ -10,7 +10,19 @@ export default async function AdminLayout({
 }) {
   const user = await getUser();
 
-  if (!user || user.role !== 'admin') {
+  console.log('Admin layout - user check:', {
+    hasUser: !!user,
+    role: user?.role,
+    username: user?.username
+  });
+
+  if (!user) {
+    console.log('Admin layout - no user, redirecting to login');
+    redirect('/auth/login');
+  }
+
+  if (user.role !== 'admin') {
+    console.log('Admin layout - not admin, redirecting to dashboard');
     redirect('/dashboard');
   }
 
