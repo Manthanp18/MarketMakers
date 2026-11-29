@@ -37,8 +37,8 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
-                <Link href="/auth/login" className="text-muted-foreground hover:text-navy transition-colors">
-                  Sign In
+                <Link href="/dashboard" className="text-muted-foreground hover:text-navy transition-colors">
+                  Client Portal
                 </Link>
               </li>
             </ul>

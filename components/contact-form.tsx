@@ -16,7 +16,7 @@ export function ContactForm() {
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
 
-    const mailtoLink = `mailto:info@marketmakers.com?subject=${encodeURIComponent(
+    const mailtoLink = `mailto:marketmakers1806@gmail.com?subject=${encodeURIComponent(
       formData.subject || 'Inquiry'
     )}&body=${encodeURIComponent(
       `From: ${formData.name}\nEmail: ${formData.email}\n\n${formData.message}`
@@ -84,8 +84,8 @@ export function ContactForm() {
       </Button>
       <p className="text-sm text-gray-600 text-center pt-2">
         Or email us directly at{' '}
-        <a href="mailto:info@marketmakers.com" className="text-orange hover:underline font-medium">
-          info@marketmakers.com
+        <a href="mailto:marketmakers1806@gmail.com" className="text-orange hover:underline font-medium">
+          marketmakers1806@gmail.com
         </a>
       </p>
     </form>

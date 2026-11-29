@@ -42,11 +42,6 @@ export function SiteHeader() {
           </nav>
         </div>
         <div className="flex items-center gap-4">
-          <Link href="/auth/login">
-            <span className="text-[15px] text-gray-600 hover:text-navy cursor-pointer transition-colors">
-              Sign In
-            </span>
-          </Link>
           <Link href="/dashboard">
             <Button className="bg-orange hover:bg-orange-600 text-white px-6">
               Client Portal
