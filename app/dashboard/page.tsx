@@ -9,57 +9,57 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { TrendingUp, TrendingDown, Wallet, Target } from 'lucide-react';
-import { formatCurrency, formatPercent, formatDate } from '@/lib/format';
+import { Badge } from '@/components/ui/badge';
+import { CurrencySummaryCards } from '@/components/admin/currency-summary-cards';
+import { EquityPerformanceChart } from '@/components/admin/equity-performance-chart';
+import { AccountHealthChart } from '@/components/admin/account-health-chart';
+import { AccountAvatar } from '@/components/admin/account-avatar';
+import { ClientNavigation } from '@/components/client-navigation';
+import { formatCurrency } from '@/lib/format';
 import { redirect } from 'next/navigation';
 
-export default async function DashboardPage() {
+export default async function ClientOverviewPage() {
   const user = await getUser();
   if (!user) redirect('/auth/login');
 
   const supabase = await createClient();
 
-  // Fetch user's assigned MT5 accounts using the account_access table
-  const { data: accounts } = await supabase.rpc('get_user_assigned_accounts', {
+  // Fetch client overview data by currency
+  const { data: currencyData } = await supabase.rpc('get_client_overview_by_currency', {
     p_user_id: user.id
   });
 
-  // Calculate overall stats
-  let totalEquity = 0;
-  let totalProfit = 0;
-  let total30DayPnL = 0;
-  let totalTodayPnL = 0;
-  let connectedAccounts = 0;
+  // Fetch client account health stats
+  const { data: healthStats } = await supabase.rpc('get_client_account_health_stats', {
+    p_user_id: user.id
+  });
 
-  if (accounts) {
-    for (const account of accounts) {
-      totalEquity += Number(account.equity) || 0;
-      totalProfit += Number(account.profit) || 0;
-      total30DayPnL += Number(account.pnl_30_days) || 0;
-      totalTodayPnL += Number(account.pnl_today) || 0;
+  // Fetch equity history for the first currency (default to USD or first available)
+  const defaultCurrency = currencyData?.find((c: any) => c.currency === 'USD')?.currency || currencyData?.[0]?.currency || 'USD';
+  const { data: equityHistory } = await supabase.rpc('get_client_equity_history', {
+    p_user_id: user.id,
+    p_currency: defaultCurrency,
+    p_days: 90, // Fetch 90 days for all time period options
+  });
 
-      if (account.status === 'connected') {
-        connectedAccounts++;
-      }
-    }
-  }
+  // Fetch user's assigned accounts for the table
+  const { data: allAccounts } = await supabase.rpc('get_user_assigned_accounts', {
+    p_user_id: user.id
+  });
 
-  // Get recent deals across all accounts
-  const accountIds = accounts?.map((a: any) => a.id) || [];
-  const { data: recentDeals } = accountIds.length > 0
-    ? await supabase
-        .from('deals')
-        .select(`
-          *,
-          mt5_accounts (account_number, account_name)
-        `)
-        .in('account_id', accountIds)
-        .order('deal_time', { ascending: false })
-        .limit(10)
-    : { data: null };
+  // Calculate current and previous equity for the chart
+  const currentCurrencyData = currencyData?.find((c: any) => c.currency === defaultCurrency);
+  const currentEquity = currentCurrencyData?.total_equity || 0;
+
+  // Get equity from 30 days ago for percentage calculation
+  const equityHistory30DaysAgo = equityHistory && equityHistory.length > 30
+    ? equityHistory[equityHistory.length - 30]
+    : equityHistory?.[0];
+  const previousEquity = equityHistory30DaysAgo?.total_equity || currentEquity;
 
   return (
     <div className="container mx-auto px-4 py-8 space-y-6">
+      {/* Header */}
       <div>
         <h1 className="text-3xl font-display font-bold text-navy">Dashboard</h1>
         <p className="text-muted-foreground">
@@ -67,77 +67,49 @@ export default async function DashboardPage() {
         </p>
       </div>
 
-      {/* Overview Stats */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {/* Client Navigation Tabs */}
+      <ClientNavigation />
+
+      {/* Currency Summary Cards */}
+      {currencyData && currencyData.length > 0 ? (
+        currencyData.map((data: any) => (
+          <CurrencySummaryCards key={data.currency} data={data} />
+        ))
+      ) : (
         <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Total Equity</CardTitle>
-            <Wallet className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{formatCurrency(totalEquity)}</div>
-            <p className="text-xs text-muted-foreground">
-              Across {accounts?.length || 0} accounts
-            </p>
+          <CardContent className="py-12 text-center text-muted-foreground">
+            No account data available yet. Your accounts will appear here once they are connected.
           </CardContent>
         </Card>
+      )}
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">30-Day P/L</CardTitle>
-            {total30DayPnL >= 0 ? (
-              <TrendingUp className="h-4 w-4 text-profit" />
-            ) : (
-              <TrendingDown className="h-4 w-4 text-loss" />
+      {/* Equity Performance Chart and Account Health */}
+      {currencyData && currencyData.length > 0 && (
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div className="lg:col-span-2">
+            {equityHistory && currentCurrencyData && (
+              <EquityPerformanceChart
+                data={equityHistory}
+                currency={defaultCurrency}
+                currentEquity={currentEquity}
+                previousEquity={previousEquity}
+                accountCount={currentCurrencyData.account_count}
+              />
             )}
-          </CardHeader>
-          <CardContent>
-            <div className={`text-2xl font-bold ${total30DayPnL >= 0 ? 'text-profit' : 'text-loss'}`}>
-              {formatCurrency(total30DayPnL, 'USD', true)}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Last 30 days performance
-            </p>
-          </CardContent>
-        </Card>
+          </div>
 
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Connected Accounts</CardTitle>
-            <Target className="h-4 w-4 text-muted-foreground" />
-          </CardHeader>
-          <CardContent>
-            <div className="text-2xl font-bold">{connectedAccounts}</div>
-            <p className="text-xs text-muted-foreground">
-              {accounts && accounts.length - connectedAccounts} offline
-            </p>
-          </CardContent>
-        </Card>
-
-        <Card>
-          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">Today&apos;s P/L</CardTitle>
-            {totalTodayPnL >= 0 ? (
-              <TrendingUp className="h-4 w-4 text-profit" />
-            ) : (
-              <TrendingDown className="h-4 w-4 text-loss" />
+          <div>
+            {healthStats && healthStats.length > 0 && (
+              <AccountHealthChart stats={healthStats[0]} />
             )}
-          </CardHeader>
-          <CardContent>
-            <div className={`text-2xl font-bold ${totalTodayPnL >= 0 ? 'text-profit' : 'text-loss'}`}>
-              {formatCurrency(totalTodayPnL, 'USD', true)}
-            </div>
-            <p className="text-xs text-muted-foreground">
-              Today&apos;s performance
-            </p>
-          </CardContent>
-        </Card>
-      </div>
+          </div>
+        </div>
+      )}
 
-      {/* Accounts List */}
-      {accounts && accounts.length > 0 && (
+      {/* Trading Accounts Table */}
+      {allAccounts && allAccounts.length > 0 && (
         <Card>
-          <CardHeader>
+          <CardHeader className="flex flex-row items-center justify-between">
             <CardTitle>Your MT5 Accounts</CardTitle>
           </CardHeader>
           <CardContent>
@@ -148,121 +120,87 @@ export default async function DashboardPage() {
                   <TableHead>Broker</TableHead>
                   <TableHead className="text-right">Balance</TableHead>
                   <TableHead className="text-right">Equity</TableHead>
-                  <TableHead className="text-right">30-day P/L</TableHead>
+                  <TableHead className="text-right">30-day net P/L</TableHead>
+                  <TableHead className="text-right">Today&apos;s P/L</TableHead>
                   <TableHead>Status</TableHead>
-                  <TableHead>Last Update</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {accounts.map((account: any) => (
+                {allAccounts.slice(0, 5).map((account: any) => (
                   <TableRow key={account.id}>
                     <TableCell>
-                      <div>
-                        <div className="font-medium">{account.account_name || 'Unnamed'}</div>
-                        <div className="text-sm text-muted-foreground font-mono">
-                          #{account.account_number}
+                      <div className="flex items-center gap-3">
+                        <AccountAvatar
+                          accountName={account.account_name || 'Unnamed'}
+                          accountNumber={account.account_number}
+                          className="w-10 h-10"
+                        />
+                        <div>
+                          <div className="font-medium">
+                            {account.account_name || 'Unnamed'}
+                          </div>
+                          <div className="text-sm text-muted-foreground">
+                            #{account.account_number}
+                          </div>
                         </div>
                       </div>
                     </TableCell>
                     <TableCell>{account.broker || 'N/A'}</TableCell>
                     <TableCell className="text-right font-mono">
-                      {formatCurrency(account.balance || 0)}
+                      {account.balance ? formatCurrency(account.balance) : '$0.00'}
                     </TableCell>
                     <TableCell className="text-right font-mono">
-                      {formatCurrency(account.equity || 0)}
+                      {account.equity ? formatCurrency(account.equity) : '$0.00'}
                     </TableCell>
                     <TableCell className="text-right font-mono">
                       <span
-                        className={`${
-                          (account.pnl_30_days || 0) >= 0 ? 'text-profit' : 'text-loss'
-                        }`}
+                        className={
+                          account.pnl_30_days && account.pnl_30_days > 0
+                            ? 'text-profit'
+                            : account.pnl_30_days && account.pnl_30_days < 0
+                            ? 'text-loss'
+                            : ''
+                        }
                       >
-                        {formatCurrency(account.pnl_30_days || 0, 'USD', true)}
+                        {account.pnl_30_days
+                          ? (account.pnl_30_days > 0 ? '+' : '') + formatCurrency(account.pnl_30_days)
+                          : '$0.00'}
+                      </span>
+                    </TableCell>
+                    <TableCell className="text-right font-mono">
+                      <span
+                        className={
+                          account.pnl_today && account.pnl_today > 0
+                            ? 'text-profit'
+                            : account.pnl_today && account.pnl_today < 0
+                            ? 'text-loss'
+                            : ''
+                        }
+                      >
+                        {account.pnl_today
+                          ? (account.pnl_today > 0 ? '+' : '') + formatCurrency(account.pnl_today)
+                          : '$0.00'}
                       </span>
                     </TableCell>
                     <TableCell>
-                      <span
-                        className={`inline-flex items-center px-2 py-1 rounded-full text-xs font-medium ${
+                      <Badge
+                        className={
                           account.status === 'connected'
-                            ? 'bg-profit/10 text-profit'
+                            ? 'bg-green-100 text-green-700 hover:bg-green-100'
+                            : account.status === 'pending'
+                            ? 'bg-blue-100 text-blue-700 hover:bg-blue-100'
                             : account.status === 'delayed'
-                            ? 'bg-status-delayed/10 text-status-delayed'
-                            : 'bg-muted text-muted-foreground'
-                        }`}
+                            ? 'bg-yellow-100 text-yellow-700 hover:bg-yellow-100'
+                            : 'bg-gray-100 text-gray-700 hover:bg-gray-100'
+                        }
                       >
                         {account.status}
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      {account.last_seen_at
-                        ? formatDate(account.last_seen_at, 'relative')
-                        : 'Never'}
+                      </Badge>
                     </TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Recent Trades */}
-      {recentDeals && recentDeals.length > 0 && (
-        <Card>
-          <CardHeader>
-            <CardTitle>Recent Trades</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Account</TableHead>
-                  <TableHead>Symbol</TableHead>
-                  <TableHead>Type</TableHead>
-                  <TableHead>Volume</TableHead>
-                  <TableHead>Profit</TableHead>
-                  <TableHead>Close Time</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {recentDeals.map((deal) => (
-                  <TableRow key={deal.id}>
-                    <TableCell className="font-mono text-sm">
-                      {(deal.mt5_accounts as any)?.account_number}
-                    </TableCell>
-                    <TableCell className="font-medium">{deal.symbol}</TableCell>
-                    <TableCell>{deal.deal_type}</TableCell>
-                    <TableCell>{deal.volume}</TableCell>
-                    <TableCell>
-                      <span
-                        className={`font-semibold ${
-                          deal.profit >= 0 ? 'text-profit' : 'text-loss'
-                        }`}
-                      >
-                        {formatCurrency(deal.profit, 'USD', true)}
-                      </span>
-                    </TableCell>
-                    <TableCell>
-                      {deal.deal_time ? formatDate(deal.deal_time) : 'Unknown'}
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
-      )}
-
-      {/* Empty State */}
-      {(!accounts || accounts.length === 0) && (
-        <Card>
-          <CardContent className="flex flex-col items-center justify-center py-12">
-            <Wallet className="w-12 h-12 text-muted-foreground/40 mb-4" />
-            <h3 className="text-lg font-semibold mb-2">No MT5 Accounts Yet</h3>
-            <p className="text-muted-foreground text-center max-w-md">
-              Your MT5 trading accounts will appear here once they are set up and connected.
-              Contact your account manager to get started.
-            </p>
           </CardContent>
         </Card>
       )}
