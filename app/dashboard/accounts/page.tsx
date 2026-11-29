@@ -60,10 +60,10 @@ export default async function ClientAccountsPage() {
     : { data: null };
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-6">
+    <div className="container mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6 max-w-7xl">
       <div>
-        <h1 className="text-3xl font-display font-bold text-navy">Dashboard</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-2xl md:text-3xl font-display font-bold text-navy">Dashboard</h1>
+        <p className="text-sm md:text-base text-muted-foreground">
           Welcome back, {user.full_name || user.email}
         </p>
       </div>
@@ -142,10 +142,11 @@ export default async function ClientAccountsPage() {
       {accounts && accounts.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Your MT5 Accounts</CardTitle>
+            <CardTitle className="text-lg md:text-xl">Your MT5 Accounts</CardTitle>
           </CardHeader>
-          <CardContent>
-            <Table>
+          <CardContent className="overflow-x-auto">
+            <div className="min-w-[900px]">
+              <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Account</TableHead>
@@ -206,6 +207,7 @@ export default async function ClientAccountsPage() {
                 ))}
               </TableBody>
             </Table>
+            </div>
           </CardContent>
         </Card>
       )}
@@ -214,10 +216,11 @@ export default async function ClientAccountsPage() {
       {recentDeals && recentDeals.length > 0 && (
         <Card>
           <CardHeader>
-            <CardTitle>Recent Trades</CardTitle>
+            <CardTitle className="text-lg md:text-xl">Recent Trades</CardTitle>
           </CardHeader>
-          <CardContent>
-            <Table>
+          <CardContent className="overflow-x-auto">
+            <div className="min-w-[700px]">
+              <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Account</TableHead>
@@ -253,6 +256,7 @@ export default async function ClientAccountsPage() {
                 ))}
               </TableBody>
             </Table>
+            </div>
           </CardContent>
         </Card>
       )}

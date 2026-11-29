@@ -13,8 +13,8 @@ export function ClientNavigation() {
   ];
 
   return (
-    <div className="border-b border-gray-200 mb-6">
-      <nav className="-mb-px flex space-x-8" aria-label="Tabs">
+    <div className="border-b border-gray-200 mb-6 overflow-x-auto">
+      <nav className="-mb-px flex space-x-4 md:space-x-8 min-w-max" aria-label="Tabs">
         {tabs.map((tab) => {
           const isActive = pathname === tab.href;
           return (
@@ -25,7 +25,7 @@ export function ClientNavigation() {
                 isActive
                   ? 'border-blue-600 text-blue-600'
                   : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700',
-                'whitespace-nowrap border-b-2 py-4 px-1 text-sm font-medium transition-colors'
+                'whitespace-nowrap border-b-2 py-3 md:py-4 px-1 text-sm md:text-base font-medium transition-colors'
               )}
             >
               {tab.name}

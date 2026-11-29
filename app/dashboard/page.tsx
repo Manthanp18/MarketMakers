@@ -58,11 +58,11 @@ export default async function ClientOverviewPage() {
   const previousEquity = equityHistory30DaysAgo?.total_equity || currentEquity;
 
   return (
-    <div className="container mx-auto px-4 py-8 space-y-6">
+    <div className="container mx-auto px-4 md:px-6 py-6 md:py-8 space-y-6 max-w-7xl">
       {/* Header */}
       <div>
-        <h1 className="text-3xl font-display font-bold text-navy">Dashboard</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-2xl md:text-3xl font-display font-bold text-navy">Dashboard</h1>
+        <p className="text-sm md:text-base text-muted-foreground">
           Welcome back, {user.full_name || user.email}
         </p>
       </div>
@@ -110,22 +110,23 @@ export default async function ClientOverviewPage() {
       {allAccounts && allAccounts.length > 0 && (
         <Card>
           <CardHeader className="flex flex-row items-center justify-between">
-            <CardTitle>Your MT5 Accounts</CardTitle>
+            <CardTitle className="text-lg md:text-xl">Your MT5 Accounts</CardTitle>
           </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Account</TableHead>
-                  <TableHead>Broker</TableHead>
-                  <TableHead className="text-right">Balance</TableHead>
-                  <TableHead className="text-right">Equity</TableHead>
-                  <TableHead className="text-right">30-day net P/L</TableHead>
-                  <TableHead className="text-right">Today&apos;s P/L</TableHead>
-                  <TableHead>Status</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
+          <CardContent className="overflow-x-auto">
+            <div className="min-w-[800px]">
+              <Table>
+                <TableHeader>
+                  <TableRow>
+                    <TableHead>Account</TableHead>
+                    <TableHead>Broker</TableHead>
+                    <TableHead className="text-right">Balance</TableHead>
+                    <TableHead className="text-right">Equity</TableHead>
+                    <TableHead className="text-right">30-day net P/L</TableHead>
+                    <TableHead className="text-right">Today&apos;s P/L</TableHead>
+                    <TableHead>Status</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
                 {allAccounts.slice(0, 5).map((account: any) => (
                   <TableRow key={account.id}>
                     <TableCell>
@@ -201,6 +202,7 @@ export default async function ClientOverviewPage() {
                 ))}
               </TableBody>
             </Table>
+            </div>
           </CardContent>
         </Card>
       )}

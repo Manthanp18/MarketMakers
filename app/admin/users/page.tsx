@@ -26,10 +26,10 @@ export default async function UsersPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-display font-bold text-navy">Users</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-2xl md:text-3xl font-display font-bold text-navy">Users</h1>
+          <p className="text-sm md:text-base text-muted-foreground">
             Manage user accounts and permissions
           </p>
         </div>
@@ -38,11 +38,12 @@ export default async function UsersPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>All Users</CardTitle>
+          <CardTitle className="text-lg md:text-xl">All Users</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="overflow-x-auto">
           {users && users.length > 0 ? (
-            <Table>
+            <div className="min-w-[900px]">
+              <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>User</TableHead>
@@ -101,6 +102,7 @@ export default async function UsersPage() {
                 ))}
               </TableBody>
             </Table>
+            </div>
           ) : (
             <div className="text-center py-8 text-muted-foreground">
               No users found

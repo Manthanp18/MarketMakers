@@ -52,22 +52,24 @@ export default async function AdminOverviewPage() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-display font-bold text-navy">Overview</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-2xl md:text-3xl font-display font-bold text-navy">Overview</h1>
+          <p className="text-sm md:text-base text-muted-foreground">
             Monitor trading activity and account health across your workspace.
           </p>
         </div>
-        <div className="flex gap-2">
-          <Button variant="outline" className="flex items-center gap-2">
+        <div className="flex flex-col sm:flex-row gap-2">
+          <Button variant="outline" className="flex items-center gap-2 justify-center">
             <Download className="h-4 w-4" />
-            Export accounts
+            <span className="hidden sm:inline">Export accounts</span>
+            <span className="sm:hidden">Export</span>
           </Button>
           <Link href="/admin/accounts/add">
-            <Button className="bg-blue-600 hover:bg-blue-700 flex items-center gap-2">
+            <Button className="bg-blue-600 hover:bg-blue-700 flex items-center gap-2 justify-center w-full">
               <Plus className="h-4 w-4" />
-              Add trading account
+              <span className="hidden sm:inline">Add trading account</span>
+              <span className="sm:hidden">Add account</span>
             </Button>
           </Link>
         </div>
@@ -102,16 +104,17 @@ export default async function AdminOverviewPage() {
       {/* Trading Accounts Table */}
       <Card>
         <CardHeader className="flex flex-row items-center justify-between">
-          <CardTitle>Trading accounts</CardTitle>
+          <CardTitle className="text-lg md:text-xl">Trading accounts</CardTitle>
           <Link href="/admin/accounts">
-            <Button variant="link" className="text-blue-600">
-              View all accounts →
+            <Button variant="link" className="text-blue-600 text-sm md:text-base">
+              View all →
             </Button>
           </Link>
         </CardHeader>
-        <CardContent>
+        <CardContent className="overflow-x-auto">
           {allAccounts && allAccounts.length > 0 ? (
-            <Table>
+            <div className="min-w-[1000px]">
+              <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Account</TableHead>
@@ -214,6 +217,7 @@ export default async function AdminOverviewPage() {
                 ))}
               </TableBody>
             </Table>
+            </div>
           ) : (
             <div className="text-center py-8 text-muted-foreground">
               No trading accounts found. Add your first account to get started.

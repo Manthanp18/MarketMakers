@@ -52,81 +52,86 @@ export function EquityPerformanceChart({
   return (
     <Card>
       <CardHeader>
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <CardTitle>Equity performance</CardTitle>
-            <p className="text-sm text-muted-foreground">Daily balance and equity in {currency} · UTC</p>
+            <CardTitle className="text-lg md:text-xl">Equity performance</CardTitle>
+            <p className="text-xs md:text-sm text-muted-foreground">Daily balance and equity in {currency} · UTC</p>
           </div>
           <Tabs value={timePeriod} onValueChange={(value) => setTimePeriod(value as TimePeriod)}>
             <TabsList>
-              <TabsTrigger value="7D">7D</TabsTrigger>
-              <TabsTrigger value="30D">30D</TabsTrigger>
-              <TabsTrigger value="90D">90D</TabsTrigger>
+              <TabsTrigger value="7D" className="text-xs md:text-sm">7D</TabsTrigger>
+              <TabsTrigger value="30D" className="text-xs md:text-sm">30D</TabsTrigger>
+              <TabsTrigger value="90D" className="text-xs md:text-sm">90D</TabsTrigger>
             </TabsList>
           </Tabs>
         </div>
       </CardHeader>
       <CardContent>
         {/* Current Equity and Change */}
-        <div className="mb-6 flex items-center gap-4">
-          <div className="text-3xl font-bold">
+        <div className="mb-6 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          <div className="text-2xl md:text-3xl font-bold">
             {currency} {formatCurrency(currentEquity, currency, false).replace(/[^0-9,.]/g, '')}
           </div>
-          <div className={`text-sm font-medium px-2 py-1 rounded ${equityChange >= 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
+          <div className={`text-xs md:text-sm font-medium px-2 py-1 rounded w-fit ${equityChange >= 0 ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}>
             Equity change {equityChangeSign}{equityChange.toFixed(2)}%
           </div>
-          <div className="text-sm text-muted-foreground">
+          <div className="text-xs md:text-sm text-muted-foreground">
             {new Date(filteredData[filteredData.length - 1]?.snapshot_date || new Date()).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} · 1 of {accountCount} accounts
           </div>
         </div>
 
         {/* Line Chart */}
         {chartData.length > 0 ? (
-          <ResponsiveContainer width="100%" height={300}>
-            <LineChart data={chartData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-              <XAxis
-                dataKey="date"
-                tick={{ fontSize: 12 }}
-                stroke="#6b7280"
-              />
-              <YAxis
-                tick={{ fontSize: 12 }}
-                stroke="#6b7280"
-                tickFormatter={(value) => `${(value / 1000).toFixed(1)}K`}
-              />
-              <Tooltip
-                formatter={(value: number) => formatCurrency(value, currency, false)}
-                contentStyle={{
-                  backgroundColor: 'white',
-                  border: '1px solid #e5e7eb',
-                  borderRadius: '6px',
-                }}
-              />
-              <Legend />
-              <Line
-                type="monotone"
-                dataKey="Equity"
-                stroke="#3b82f6"
-                strokeWidth={2}
-                dot={false}
-              />
-              <Line
-                type="monotone"
-                dataKey="Balance"
-                stroke="#10b981"
-                strokeWidth={2}
-                dot={false}
-              />
-            </LineChart>
-          </ResponsiveContainer>
+          <div className="w-full overflow-x-auto">
+            <ResponsiveContainer width="100%" height={250} minWidth={300}>
+              <LineChart data={chartData}>
+                <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+                <XAxis
+                  dataKey="date"
+                  tick={{ fontSize: 10 }}
+                  stroke="#6b7280"
+                  interval="preserveStartEnd"
+                />
+                <YAxis
+                  tick={{ fontSize: 10 }}
+                  stroke="#6b7280"
+                  tickFormatter={(value) => `${(value / 1000).toFixed(1)}K`}
+                  width={50}
+                />
+                <Tooltip
+                  formatter={(value: number) => formatCurrency(value, currency, false)}
+                  contentStyle={{
+                    backgroundColor: 'white',
+                    border: '1px solid #e5e7eb',
+                    borderRadius: '6px',
+                    fontSize: '12px',
+                  }}
+                />
+                <Legend wrapperStyle={{ fontSize: '12px' }} />
+                <Line
+                  type="monotone"
+                  dataKey="Equity"
+                  stroke="#3b82f6"
+                  strokeWidth={2}
+                  dot={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="Balance"
+                  stroke="#10b981"
+                  strokeWidth={2}
+                  dot={false}
+                />
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
         ) : (
-          <div className="h-[300px] flex items-center justify-center text-muted-foreground">
+          <div className="h-[250px] flex items-center justify-center text-muted-foreground text-sm">
             No data available for the selected period
           </div>
         )}
 
-        <div className="mt-4 text-xs text-muted-foreground">
+        <div className="mt-4 text-xs md:text-sm text-muted-foreground">
           Daily totals use each account&apos;s last available snapshot. Equity change includes deposits and withdrawals.
         </div>
       </CardContent>

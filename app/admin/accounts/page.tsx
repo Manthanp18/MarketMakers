@@ -23,15 +23,15 @@ export default async function AccountsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-display font-bold text-navy">Trading Accounts</h1>
-          <p className="text-muted-foreground">
+          <h1 className="text-2xl md:text-3xl font-display font-bold text-navy">Trading Accounts</h1>
+          <p className="text-sm md:text-base text-muted-foreground">
             Review balances, equity, and connection status for your trading accounts.
           </p>
         </div>
-        <Link href="/admin/accounts/add">
-          <Button className="bg-blue-600 hover:bg-blue-700">
+        <Link href="/admin/accounts/add" className="w-full md:w-auto">
+          <Button className="bg-blue-600 hover:bg-blue-700 w-full md:w-auto">
             <Plus className="mr-2 h-4 w-4" />
             Add trading account
           </Button>
@@ -40,11 +40,12 @@ export default async function AccountsPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Trading accounts</CardTitle>
+          <CardTitle className="text-lg md:text-xl">Trading accounts</CardTitle>
         </CardHeader>
-        <CardContent>
+        <CardContent className="overflow-x-auto">
           {accounts && accounts.length > 0 ? (
-            <Table>
+            <div className="min-w-[1000px]">
+              <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>Account</TableHead>
@@ -101,6 +102,7 @@ export default async function AccountsPage() {
                 ))}
               </TableBody>
             </Table>
+            </div>
           ) : (
             <div className="text-center py-8 text-muted-foreground">
               No trading accounts found. Add your first account to get started.

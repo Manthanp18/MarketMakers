@@ -42,14 +42,14 @@ export function AccountHealthChart({ stats }: AccountHealthChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Account health</CardTitle>
-        <p className="text-sm text-muted-foreground">Terminal connection status</p>
+        <CardTitle className="text-lg md:text-xl">Account health</CardTitle>
+        <p className="text-xs md:text-sm text-muted-foreground">Terminal connection status</p>
       </CardHeader>
       <CardContent>
-        <div className="flex items-center gap-8">
+        <div className="flex flex-col md:flex-row items-center gap-6 md:gap-8">
           {/* Circular Chart */}
-          <div className="relative flex items-center justify-center">
-            <svg width="200" height="200" className="transform -rotate-90">
+          <div className="relative flex items-center justify-center flex-shrink-0">
+            <svg width="180" height="180" className="transform -rotate-90 md:w-[200px] md:h-[200px]">
               {/* Background circle */}
               <circle
                 cx="100"
@@ -115,43 +115,43 @@ export function AccountHealthChart({ stats }: AccountHealthChartProps) {
 
             {/* Center text */}
             <div className="absolute inset-0 flex flex-col items-center justify-center">
-              <div className="text-4xl font-bold">{total_accounts}</div>
-              <div className="text-sm text-muted-foreground">Accounts</div>
+              <div className="text-3xl md:text-4xl font-bold">{total_accounts}</div>
+              <div className="text-xs md:text-sm text-muted-foreground">Accounts</div>
             </div>
           </div>
 
           {/* Legend */}
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center justify-between gap-8">
+          <div className="flex flex-col gap-3 w-full md:w-auto">
+            <div className="flex items-center justify-between gap-6 md:gap-8">
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-green-500" />
-                <span className="text-sm">Connected</span>
+                <span className="text-sm md:text-base">Connected</span>
               </div>
-              <span className="text-sm font-medium">{connected_count}</span>
+              <span className="text-sm md:text-base font-medium">{connected_count}</span>
             </div>
 
-            <div className="flex items-center justify-between gap-8">
+            <div className="flex items-center justify-between gap-6 md:gap-8">
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-amber-500" />
-                <span className="text-sm">Delayed</span>
+                <span className="text-sm md:text-base">Delayed</span>
               </div>
-              <span className="text-sm font-medium">{delayed_count}</span>
+              <span className="text-sm md:text-base font-medium">{delayed_count}</span>
             </div>
 
-            <div className="flex items-center justify-between gap-8">
+            <div className="flex items-center justify-between gap-6 md:gap-8">
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-gray-500" />
-                <span className="text-sm">Offline</span>
+                <span className="text-sm md:text-base">Offline</span>
               </div>
-              <span className="text-sm font-medium">{offline_count}</span>
+              <span className="text-sm md:text-base font-medium">{offline_count}</span>
             </div>
 
-            <div className="flex items-center justify-between gap-8">
+            <div className="flex items-center justify-between gap-6 md:gap-8">
               <div className="flex items-center gap-2">
                 <div className="w-3 h-3 rounded-full bg-blue-500" />
-                <span className="text-sm">Pending</span>
+                <span className="text-sm md:text-base">Pending</span>
               </div>
-              <span className="text-sm font-medium">{pending_count}</span>
+              <span className="text-sm md:text-base font-medium">{pending_count}</span>
             </div>
           </div>
         </div>
