@@ -19,9 +19,7 @@ export default async function UsersPage() {
   const supabase = await createClient();
 
   // Use RPC function that bypasses RLS
-  const { data: users, error } = await supabase.rpc('get_all_users');
-
-  console.log('Users query result:', { users, error, count: users?.length });
+  const { data: users } = await supabase.rpc('get_all_users');
 
   // Get current user to prevent self-actions
   const { data: { user } } = await supabase.auth.getUser();
@@ -36,14 +34,6 @@ export default async function UsersPage() {
           </p>
         </div>
         <CreateUserDialog />
-      </div>
-
-      {/* Debug info */}
-      <div className="p-4 bg-yellow-50 border border-yellow-200 rounded">
-        <p className="text-sm">
-          <strong>Debug:</strong> Found {users?.length || 0} users
-          {error && <span className="text-red-600 ml-2">Error: {error.message}</span>}
-        </p>
       </div>
 
       <Card>
