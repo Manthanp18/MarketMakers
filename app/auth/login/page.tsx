@@ -6,6 +6,8 @@ import { login } from '@/app/actions/auth';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import Image from 'next/image';
+import Link from 'next/link';
 
 function LoginForm() {
   const router = useRouter();
@@ -33,7 +35,25 @@ function LoginForm() {
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-gray-50 to-gray-100">
-      <Card className="w-full max-w-md">
+      <div className="w-full max-w-md space-y-8">
+        {/* Logo */}
+        <div className="flex flex-col items-center gap-4">
+          <Link href="/" className="flex items-center gap-3">
+            <Image
+              src="/market-makers-logo-white.png"
+              alt="Market Makers"
+              width={180}
+              height={40}
+              className="h-12 w-auto"
+              priority
+            />
+            <span className="text-2xl font-display font-bold text-navy">
+              Market Makers
+            </span>
+          </Link>
+        </div>
+
+        <Card className="w-full">
         <CardHeader>
           <CardTitle className="font-display text-navy">Sign in</CardTitle>
           <CardDescription>
@@ -92,6 +112,7 @@ function LoginForm() {
           </p>
         </CardFooter>
       </Card>
+      </div>
     </div>
   );
 }
