@@ -145,7 +145,11 @@ export function AdminSidebar() {
               <div className="space-y-1">
                 {section.items.map((item) => {
                   const Icon = item.icon;
-                  const isActive = pathname === item.href || pathname.startsWith(item.href + '/');
+                  // For exact routes (like /admin), only match exactly
+                  // For other routes, match if pathname starts with the route
+                  const isActive = item.href === '/admin'
+                    ? pathname === '/admin'
+                    : pathname === item.href || pathname.startsWith(item.href + '/');
 
                   return (
                     <Link
