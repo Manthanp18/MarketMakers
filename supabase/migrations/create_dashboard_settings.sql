@@ -48,9 +48,8 @@ CREATE POLICY "Admins can view settings"
   FOR SELECT
   USING (
     EXISTS (
-      SELECT 1 FROM auth.users
-      JOIN profiles ON profiles.user_id = auth.users.id
-      WHERE profiles.user_id = auth.uid()
+      SELECT 1 FROM profiles
+      WHERE profiles.id = auth.uid()
       AND profiles.role = 'admin'
     )
   );
@@ -60,9 +59,8 @@ CREATE POLICY "Admins can update settings"
   FOR UPDATE
   USING (
     EXISTS (
-      SELECT 1 FROM auth.users
-      JOIN profiles ON profiles.user_id = auth.users.id
-      WHERE profiles.user_id = auth.uid()
+      SELECT 1 FROM profiles
+      WHERE profiles.id = auth.uid()
       AND profiles.role = 'admin'
     )
   );
@@ -72,9 +70,8 @@ CREATE POLICY "Admins can insert settings"
   FOR INSERT
   WITH CHECK (
     EXISTS (
-      SELECT 1 FROM auth.users
-      JOIN profiles ON profiles.user_id = auth.users.id
-      WHERE profiles.user_id = auth.uid()
+      SELECT 1 FROM profiles
+      WHERE profiles.id = auth.uid()
       AND profiles.role = 'admin'
     )
   );
