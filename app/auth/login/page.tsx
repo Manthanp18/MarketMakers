@@ -3,7 +3,7 @@
 import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { login } from '@/app/actions/auth';
-import { Button } from '@/components/ui/button';
+import { LoadingButton } from '@/components/ui/loading-button';
 import { Input } from '@/components/ui/input';
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
 import Image from 'next/image';
@@ -97,13 +97,13 @@ function LoginForm() {
                 disabled={loading}
               />
             </div>
-            <Button
+            <LoadingButton
               type="submit"
               className="w-full h-10 bg-orange hover:bg-orange-600 text-white font-medium"
-              disabled={loading}
+              loading={loading}
             >
-              {loading ? 'Signing in...' : 'Sign in'}
-            </Button>
+              Sign in
+            </LoadingButton>
           </form>
         </CardContent>
         <CardFooter>

@@ -20,7 +20,8 @@ import {
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
-import { MoreVertical, Edit, Users, Trash2 } from 'lucide-react';
+import { LoadingButton } from '@/components/ui/loading-button';
+import { MoreVertical, Edit, Users, Trash2, Loader2 } from 'lucide-react';
 import { deleteTradingAccount } from '@/app/actions/accounts';
 import Link from 'next/link';
 
@@ -58,8 +59,15 @@ export function AccountActionsMenu({
   return (
     <>
       <DropdownMenu>
-        <DropdownMenuTrigger className="flex h-8 w-8 items-center justify-center rounded-md hover:bg-gray-100">
-          <MoreVertical className="h-4 w-4" />
+        <DropdownMenuTrigger
+          className="flex h-8 w-8 items-center justify-center rounded-md hover:bg-gray-100 disabled:opacity-50 disabled:pointer-events-none"
+          disabled={deleting}
+        >
+          {deleting ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <MoreVertical className="h-4 w-4" />
+          )}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <Link href={`/admin/accounts/${accountId}/manage`}>
@@ -111,6 +119,7 @@ export function AccountActionsMenu({
               disabled={deleting}
               className="bg-red-600 hover:bg-red-700"
             >
+              {deleting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {deleting ? 'Deleting...' : 'Delete Account'}
             </AlertDialogAction>
           </AlertDialogFooter>

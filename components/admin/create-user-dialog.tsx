@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { LoadingButton } from '@/components/ui/loading-button';
 import { Input } from '@/components/ui/input';
 import {
   Dialog,
@@ -131,13 +132,13 @@ export function CreateUserDialog() {
             >
               Cancel
             </Button>
-            <Button
+            <LoadingButton
               type="submit"
               className="bg-orange hover:bg-orange-600"
-              disabled={loading}
+              loading={loading}
             >
-              {loading ? 'Creating...' : 'Create User'}
-            </Button>
+              Create User
+            </LoadingButton>
           </DialogFooter>
         </form>
       </DialogContent>

@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import { LoadingButton } from '@/components/ui/loading-button';
 import { Input } from '@/components/ui/input';
 import { updateTradingAccount } from '@/app/actions/accounts';
 
@@ -151,13 +152,14 @@ export function EditAccountForm({ account }: EditAccountFormProps) {
       </div>
 
       <div className="flex gap-3 pt-4">
-        <Button
+        <LoadingButton
           type="submit"
           className="bg-blue-600 hover:bg-blue-700"
-          disabled={loading || success}
+          loading={loading}
+          disabled={success}
         >
-          {loading ? 'Updating...' : 'Update Account'}
-        </Button>
+          Update Account
+        </LoadingButton>
         <Button
           type="button"
           variant="outline"

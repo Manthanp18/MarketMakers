@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/components/ui/button';
+import { LoadingButton } from '@/components/ui/loading-button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { createTradingAccount } from '@/app/actions/accounts';
@@ -218,13 +219,13 @@ export function AddAccountForm({ users }: AddAccountFormProps) {
         >
           Cancel
         </Button>
-        <Button
+        <LoadingButton
           type="submit"
           className="bg-blue-600 hover:bg-blue-700"
-          disabled={loading}
+          loading={loading}
         >
-          {loading ? 'Creating account...' : 'Create account'}
-        </Button>
+          Create account
+        </LoadingButton>
       </div>
     </form>
   );

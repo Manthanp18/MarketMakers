@@ -21,7 +21,7 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { MoreHorizontal, Shield, ShieldOff, UserX, Ban, CheckCircle } from 'lucide-react';
+import { MoreHorizontal, Shield, ShieldOff, UserX, Ban, CheckCircle, Loader2 } from 'lucide-react';
 import { toggleUserRole, toggleUserStatus, deleteUser } from '@/app/actions/users';
 
 interface UserActionsMenuProps {
@@ -86,7 +86,11 @@ export function UserActionsMenu({
           disabled={loading}
         >
           <span className="sr-only">Open menu</span>
-          <MoreHorizontal className="h-4 w-4" />
+          {loading ? (
+            <Loader2 className="h-4 w-4 animate-spin" />
+          ) : (
+            <MoreHorizontal className="h-4 w-4" />
+          )}
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuGroup>
