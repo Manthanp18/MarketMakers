@@ -8,7 +8,6 @@ export function ClientNavigation() {
   const pathname = usePathname();
 
   const tabs = [
-    { name: 'Overview', href: '/dashboard' },
     { name: 'Trading Accounts', href: '/dashboard/accounts' },
     { name: 'Open Positions', href: '/dashboard/open-positions' },
     { name: 'Trade History', href: '/dashboard/trade-history' },
@@ -20,7 +19,7 @@ export function ClientNavigation() {
       <div className="overflow-x-auto">
         <nav className="-mb-px flex space-x-4 md:space-x-8" aria-label="Tabs">
           {tabs.map((tab) => {
-            const isActive = pathname === tab.href;
+            const isActive = pathname === tab.href || (pathname === '/dashboard' && tab.href === '/dashboard/accounts');
             return (
               <Link
                 key={tab.name}
