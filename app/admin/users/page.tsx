@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { formatDate } from '@/lib/format';
 import { CreateUserDialog } from '@/components/admin/create-user-dialog';
+import { EditUserDialog } from '@/components/admin/edit-user-dialog';
 import { UserActionsMenu } from '@/components/admin/user-actions-menu';
 import Link from 'next/link';
 
@@ -81,22 +82,27 @@ export default async function UsersPage() {
                       </Badge>
                     </TableCell>
                     <TableCell className="font-medium">{userData.account_count || 0}</TableCell>
-                    <TableCell className="text-right space-x-2">
-                      <Link href={`/admin/users/${userData.id}/manage`}>
-                        <Button variant="outline" size="sm">
-                          Manage accounts
-                        </Button>
-                      </Link>
-                      <Button variant="outline" size="sm">
-                        P&L report
-                      </Button>
-                      <UserActionsMenu
-                        userId={userData.id}
-                        username={userData.username}
-                        role={userData.role}
-                        isActive={userData.is_active}
-                        isCurrentUser={userData.id === user?.id}
-                      />
+                    <TableCell className="text-right">
+                      <div className="flex items-center justify-end gap-2">
+                        <EditUserDialog
+                          userId={userData.id}
+                          username={userData.username}
+                          fullName={userData.full_name}
+                          email={userData.email}
+                        />
+                        <Link href={`/admin/users/${userData.id}/manage`}>
+                          <Button variant="outline" size="sm">
+                            Manage accounts
+                          </Button>
+                        </Link>
+                        <UserActionsMenu
+                          userId={userData.id}
+                          username={userData.username}
+                          role={userData.role}
+                          isActive={userData.is_active}
+                          isCurrentUser={userData.id === user?.id}
+                        />
+                      </div>
                     </TableCell>
                   </TableRow>
                 ))}
