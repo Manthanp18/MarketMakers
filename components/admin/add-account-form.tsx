@@ -221,7 +221,7 @@ export function AddAccountForm({ users }: AddAccountFormProps) {
         </Button>
         <LoadingButton
           type="submit"
-          className="bg-blue-600 hover:bg-blue-700"
+          className="bg-orange hover:bg-orange-600"
           loading={loading}
         >
           Create account

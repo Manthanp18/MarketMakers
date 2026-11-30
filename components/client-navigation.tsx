@@ -23,7 +23,7 @@ export function ClientNavigation() {
               href={tab.href}
               className={cn(
                 isActive
-                  ? 'border-blue-600 text-blue-600'
+                  ? 'border-orange text-orange'
                   : 'border-transparent text-gray-500 hover:border-gray-300 hover:text-gray-700',
                 'whitespace-nowrap border-b-2 py-3 md:py-4 px-1 text-sm md:text-base font-medium transition-colors'
               )}

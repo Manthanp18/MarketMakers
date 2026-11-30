@@ -154,7 +154,7 @@ export function EditAccountForm({ account }: EditAccountFormProps) {
       <div className="flex gap-3 pt-4">
         <LoadingButton
           type="submit"
-          className="bg-blue-600 hover:bg-blue-700"
+          className="bg-orange hover:bg-orange-600"
           loading={loading}
           disabled={success}
         >

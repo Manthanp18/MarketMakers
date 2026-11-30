@@ -31,7 +31,7 @@ export default async function AccountsPage() {
           </p>
         </div>
         <Link href="/admin/accounts/add" className="w-full md:w-auto">
-          <Button className="bg-blue-600 hover:bg-blue-700 w-full md:w-auto">
+          <Button className="bg-orange hover:bg-orange-600 w-full md:w-auto">
             <Plus className="mr-2 h-4 w-4" />
             Add trading account
           </Button>

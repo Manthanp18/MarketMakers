@@ -112,7 +112,7 @@ export function ManageAccountsForm({
           <Button
             onClick={handleAssign}
             disabled={!selectedAccount || loading}
-            className="w-full bg-blue-600 hover:bg-blue-700"
+            className="w-full bg-orange hover:bg-orange-600"
           >
             {loading ? 'Assigning...' : 'Assign'}
           </Button>

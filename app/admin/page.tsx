@@ -66,7 +66,7 @@ export default async function AdminOverviewPage() {
             <span className="sm:hidden">Export</span>
           </Button>
           <Link href="/admin/accounts/add">
-            <Button className="bg-blue-600 hover:bg-blue-700 flex items-center gap-2 justify-center w-full">
+            <Button className="bg-orange hover:bg-orange-600 flex items-center gap-2 justify-center w-full">
               <Plus className="h-4 w-4" />
               <span className="hidden sm:inline">Add trading account</span>
               <span className="sm:hidden">Add account</span>
@@ -106,7 +106,7 @@ export default async function AdminOverviewPage() {
         <CardHeader className="flex flex-row items-center justify-between">
           <CardTitle className="text-lg md:text-xl">Trading accounts</CardTitle>
           <Link href="/admin/accounts">
-            <Button variant="link" className="text-blue-600 text-sm md:text-base">
+            <Button variant="link" className="text-orange text-sm md:text-base">
               View all →
             </Button>
           </Link>

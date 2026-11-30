@@ -28,7 +28,7 @@ export function CurrencySummaryCards({ data }: CurrencySummaryCardsProps) {
             <CardTitle className="text-xs md:text-sm font-medium text-muted-foreground">
               Total balance
             </CardTitle>
-            <Wallet className="h-4 w-4 text-blue-500" />
+            <Wallet className="h-4 w-4 text-orange" />
           </CardHeader>
           <CardContent>
             <div className="text-xl md:text-2xl font-bold">
