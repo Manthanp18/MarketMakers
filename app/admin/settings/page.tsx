@@ -1,4 +1,9 @@
-export default function AdminSettingsPage() {
+import { getDashboardSettings } from '@/app/actions/settings';
+import { SettingsForm } from '@/components/admin/settings-form';
+
+export default async function AdminSettingsPage() {
+  const settings = await getDashboardSettings();
+
   return (
     <div className="space-y-6">
       <div>
@@ -7,9 +12,7 @@ export default function AdminSettingsPage() {
           Configure platform settings and preferences
         </p>
       </div>
-      <div className="flex items-center justify-center h-[400px] text-muted-foreground">
-        Coming soon
-      </div>
+      <SettingsForm initialSettings={settings} />
     </div>
   );
 }
