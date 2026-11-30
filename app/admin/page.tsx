@@ -147,7 +147,14 @@ export default async function AdminOverviewPage() {
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell>{account.broker || 'N/A'}</TableCell>
+                    <TableCell>
+                      <div>
+                        <div className="font-medium">{account.broker || 'N/A'}</div>
+                        <div className="text-sm text-muted-foreground">
+                          {account.server || ''}
+                        </div>
+                      </div>
+                    </TableCell>
                     <TableCell className="text-right font-mono">
                       {account.balance ? formatCurrency(account.balance) : '$0.00'}
                     </TableCell>

@@ -154,6 +154,7 @@ export default async function ClientAccountsPage() {
                   <TableHead className="text-right">Balance</TableHead>
                   <TableHead className="text-right">Equity</TableHead>
                   <TableHead className="text-right">30-day P/L</TableHead>
+                  <TableHead className="text-right">Today&apos;s P/L</TableHead>
                   <TableHead>Status</TableHead>
                   <TableHead>Last Update</TableHead>
                 </TableRow>
@@ -169,7 +170,14 @@ export default async function ClientAccountsPage() {
                         </div>
                       </div>
                     </TableCell>
-                    <TableCell>{account.broker || 'N/A'}</TableCell>
+                    <TableCell>
+                      <div>
+                        <div className="font-medium">{account.broker || 'N/A'}</div>
+                        <div className="text-sm text-muted-foreground">
+                          {account.server || ''}
+                        </div>
+                      </div>
+                    </TableCell>
                     <TableCell className="text-right font-mono">
                       {formatCurrency(account.balance || 0)}
                     </TableCell>
@@ -183,6 +191,15 @@ export default async function ClientAccountsPage() {
                         }`}
                       >
                         {formatCurrency(account.pnl_30_days || 0, 'USD', true)}
+                      </span>
+                    </TableCell>
+                    <TableCell className="text-right font-mono">
+                      <span
+                        className={`${
+                          (account.pnl_today || 0) >= 0 ? 'text-profit' : 'text-loss'
+                        }`}
+                      >
+                        {formatCurrency(account.pnl_today || 0, 'USD', true)}
                       </span>
                     </TableCell>
                     <TableCell>

@@ -111,7 +111,7 @@ export function EquityPerformanceChart({
                 <Line
                   type="monotone"
                   dataKey="Equity"
-                  stroke="#3b82f6"
+                  stroke="#FF6B2C"
                   strokeWidth={2}
                   dot={false}
                 />
