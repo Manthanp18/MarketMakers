@@ -2,50 +2,105 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import Image from 'next/image';
 import { cn } from '@/lib/utils';
 import {
-  LayoutDashboard,
+  LayoutGrid,
+  CreditCard,
+  Briefcase,
+  Clock,
+  Layers,
+  TrendingUp,
+  FileText,
   Users,
+  RefreshCw,
   Wallet,
-  PackageOpen,
-  Key,
-  BarChart3,
+  Settings,
   Menu,
   X,
 } from 'lucide-react';
 import { useState } from 'react';
 
-const navItems = [
+interface NavSection {
+  title: string;
+  items: NavItem[];
+}
+
+interface NavItem {
+  title: string;
+  href: string;
+  icon: any;
+}
+
+const navSections: NavSection[] = [
   {
-    title: 'Overview',
-    href: '/admin',
-    icon: LayoutDashboard,
+    title: 'WORKSPACE',
+    items: [
+      {
+        title: 'Overview',
+        href: '/admin',
+        icon: LayoutGrid,
+      },
+      {
+        title: 'Trading Accounts',
+        href: '/admin/accounts',
+        icon: CreditCard,
+      },
+      {
+        title: 'Open Positions',
+        href: '/admin/open-positions',
+        icon: Briefcase,
+      },
+      {
+        title: 'Trade History',
+        href: '/admin/trade-history',
+        icon: Clock,
+      },
+      {
+        title: 'Symbol P&L',
+        href: '/admin/symbol-pnl',
+        icon: Layers,
+      },
+    ],
   },
   {
-    title: 'Users',
-    href: '/admin/users',
-    icon: Users,
+    title: 'INSIGHTS',
+    items: [
+      {
+        title: 'Performance',
+        href: '/admin/performance',
+        icon: TrendingUp,
+      },
+      {
+        title: 'Reports',
+        href: '/admin/reports',
+        icon: FileText,
+      },
+    ],
   },
   {
-    title: 'MT5 Accounts',
-    href: '/admin/accounts',
-    icon: Wallet,
-  },
-  {
-    title: 'Expert Advisors',
-    href: '/admin/eas',
-    icon: PackageOpen,
-  },
-  {
-    title: 'API Keys',
-    href: '/admin/api-keys',
-    icon: Key,
-  },
-  {
-    title: 'Analytics',
-    href: '/admin/analytics',
-    icon: BarChart3,
+    title: 'ADMINISTRATION',
+    items: [
+      {
+        title: 'Users',
+        href: '/admin/users',
+        icon: Users,
+      },
+      {
+        title: 'Synchronization',
+        href: '/admin/synchronization',
+        icon: RefreshCw,
+      },
+      {
+        title: 'Payouts',
+        href: '/admin/payouts',
+        icon: Wallet,
+      },
+      {
+        title: 'Settings',
+        href: '/admin/settings',
+        icon: Settings,
+      },
+    ],
   },
 ];
 
@@ -81,28 +136,37 @@ export function AdminSidebar() {
             : 'fixed left-0 top-16 z-40 -translate-x-full lg:relative lg:top-0'
         )}
       >
-        <nav className="space-y-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive = pathname === item.href;
+        <nav className="space-y-6">
+          {navSections.map((section, sectionIdx) => (
+            <div key={sectionIdx}>
+              <h3 className="mb-2 px-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
+                {section.title}
+              </h3>
+              <div className="space-y-1">
+                {section.items.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = pathname === item.href || pathname.startsWith(item.href + '/');
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={cn(
-                  'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
-                  isActive
-                    ? 'bg-orange text-white'
-                    : 'text-muted-foreground hover:bg-muted hover:text-navy'
-                )}
-              >
-                <Icon className="h-4 w-4" />
-                {item.title}
-              </Link>
-            );
-          })}
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={cn(
+                        'flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors',
+                        isActive
+                          ? 'bg-orange text-white'
+                          : 'text-muted-foreground hover:bg-muted hover:text-navy'
+                      )}
+                    >
+                      <Icon className="h-4 w-4" />
+                      {item.title}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </nav>
       </div>
     </>
