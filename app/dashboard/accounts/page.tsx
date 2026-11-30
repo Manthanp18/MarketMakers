@@ -13,6 +13,7 @@ import { TrendingUp, TrendingDown, Wallet, Target } from 'lucide-react';
 import { ClientNavigation } from '@/components/client-navigation';
 import { formatCurrency, formatDate } from '@/lib/format';
 import { redirect } from 'next/navigation';
+import { ClickableAccountRow } from '@/components/admin/clickable-account-row';
 
 export default async function ClientAccountsPage() {
   const user = await getUser();

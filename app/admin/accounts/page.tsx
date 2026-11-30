@@ -14,6 +14,7 @@ import { formatDate, formatCurrency, getStatusColor } from '@/lib/format';
 import { Plus } from 'lucide-react';
 import Link from 'next/link';
 import { AccountActionsMenu } from '@/components/admin/account-actions-menu';
+import { ClickableAccountRow } from '@/components/admin/clickable-account-row';
 
 export default async function AccountsPage() {
   const supabase = await createClient();
@@ -60,11 +61,7 @@ export default async function AccountsPage() {
               </TableHeader>
               <TableBody>
                 {accounts.map((account: any) => (
-                  <TableRow
-                    key={account.id}
-                    className="cursor-pointer hover:bg-muted/50"
-                    onClick={() => window.location.href = `/admin/accounts/${account.id}`}
-                  >
+                  <ClickableAccountRow key={account.id} accountId={account.id} isAdmin={true}>
                     <TableCell>
                       <div>
                         <div className="font-medium">{account.account_name || 'Unnamed'}</div>
@@ -102,7 +99,7 @@ export default async function AccountsPage() {
                         accountNumber={account.account_number}
                       />
                     </TableCell>
-                  </TableRow>
+                  </ClickableAccountRow>
                 ))}
               </TableBody>
             </Table>
