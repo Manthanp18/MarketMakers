@@ -9,7 +9,10 @@ export function ClientNavigation() {
 
   const tabs = [
     { name: 'Overview', href: '/dashboard' },
-    { name: 'My Trading Accounts', href: '/dashboard/accounts' },
+    { name: 'Trading Accounts', href: '/dashboard/accounts' },
+    { name: 'Open Positions', href: '/dashboard/open-positions' },
+    { name: 'Trade History', href: '/dashboard/trade-history' },
+    { name: 'Symbol P&L', href: '/dashboard/symbol-pnl' },
   ];
 
   return (

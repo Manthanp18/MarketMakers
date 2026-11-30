@@ -161,7 +161,11 @@ export default async function ClientAccountsPage() {
               </TableHeader>
               <TableBody>
                 {accounts.map((account: any) => (
-                  <TableRow key={account.id}>
+                  <TableRow
+                    key={account.id}
+                    className="cursor-pointer hover:bg-muted/50"
+                    onClick={() => window.location.href = `/dashboard/accounts/${account.id}`}
+                  >
                     <TableCell>
                       <div>
                         <div className="font-medium">{account.account_name || 'Unnamed'}</div>
